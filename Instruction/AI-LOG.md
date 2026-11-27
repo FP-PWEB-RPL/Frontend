@@ -108,3 +108,58 @@ Tiga baris pertama (Prompt, Dipakai, Diubah) tetap ada karena itu format wajib.
 - Hasil: README berisi tujuan dan scope, tabel halaman, struktur folder, perkiraan hasil tiap halaman, kontrak data Firestore, cara menjalankan, dan tim
 - Pengujian: belum ada (hanya teks, tidak dijalankan); isi dicocokkan dengan PLAN.md, tabel tim masih usulan dari PLAN §12
 - Bisa dijelaskan: belum — perlu dibaca dan dikonfirmasi Afrel
+
+## Halaman login (tampilan + checker form)
+- Penulis: Afrel Z.M.
+- Tools AI: Claude Code (Sonnet 5.5)
+- Tanggal: 24/11/2026
+- Alur: Figma
+- Link Figma: https://www.figma.com/design/0HfeQPB6oNGQpqyynybN47/FP-web?node-id=50-5
+- Prompt: “Buatkan login page dari desain Figma ini. Backend belum ada, jadi checker cukup memastikan form terisi. Beri komentar di setiap baris JS yang jadi checker atau event listener.”
+- Dipakai: admin/login.html, css/base.css, css/components.css, css/pages/login.css, js/pages/login.js; aset login-bg.png, logo.svg, arrow-left.svg, eye.svg, eye-off.svg dari Figma
+- Diubah: belum ada
+- Hasil AI vs desain: warna, font (Fraunces + Hanken Grotesk), ukuran, dan susunan diambil dari data Figma; belum dibandingkan visual dengan screenshot. Desain hanya ada versi desktop, jadi versi HP (panel gambar disembunyikan di bawah 1024 px) dibuat sendiri oleh AI. Kotak "Akun demo prototipe" dan pesan "Kata sandi minimal 6 karakter." sengaja tidak dibuat
+- Dibuat manual: belum ada
+- Pengujian: belum dijalankan di browser
+- Bisa dijelaskan: belum — submit dicegat, email dan kata sandi dicek tidak kosong, error tampil di bawah input, kalau lolos pindah ke kasir.html
+
+## Dashboard, guard login sementara, grafik garis
+- Penulis: Afrel Z.M.
+- Tools AI: Claude Code (Sonnet 5.5)
+- Tanggal: 24/11/2026
+- Alur: Figma
+- Link Figma: https://www.figma.com/design/0HfeQPB6oNGQpqyynybN47/FP-web?node-id=50-3
+- Prompt: “Buatkan checker login (belum login diarahkan ke login), dashboard dari desain Figma ini, /admin diarahkan ke dashboard, dan tambah 3 grafik (Pemasukan, QRIS, Tunai) dengan periode hari ini, mingguan, bulanan.” Revisi lanjutan: “Perjelas warna garis grafik dan tambah periode tahunan.”
+- Dipakai: admin/dashboard.html, admin/index.html, css/layout.css, css/pages/dashboard.css, js/pages/dashboard.js, js/auth-guard.js, js/utils/format.js, js/data/dummy-transactions.js; perubahan kecil di css/base.css dan js/pages/login.js; ikon dari Figma di assets/icons
+- Diubah: belum ada
+- Hasil AI vs desain: header, kartu total, QRIS vs Tunai, transaksi terbaru, dan pintasan mengikuti data Figma, belum dibandingkan visual dengan screenshot. Filter "Semua" diganti Hari ini / Mingguan / Bulanan / Tahunan (12 bulan, per bulan), warna garis Tunai digelapkan jadi #a87f1e supaya terlihat, dan tiga grafik garis tidak ada di Figma (ditambah atas permintaan). Versi HP dibuat AI sendiri karena desain hanya desktop
+- Dibuat manual: belum ada
+- Pengujian: sintaks dashboard.js dan data dummy dicek lewat Node; belum dijalankan di browser
+- Bisa dijelaskan: belum — guard cek flag sessionStorage, dashboard memfilter data dummy per periode, mengelompokkannya per jam atau per hari, lalu menggambar tiap grafik sebagai SVG polyline
+
+## Revisi: /admin ke login dan halaman login luber
+- Penulis: Afrel Z.M.
+- Tools AI: Claude Code (Sonnet 5.5)
+- Tanggal: 24/11/2026
+- Alur: Revisi
+- Kondisi sebelum: /admin selalu diarahkan ke dashboard (baru lanjut ke login lewat guard); halaman login lebih tinggi dari layar karena foto latar 1000x1500 menentukan tinggi panel kiri, sehingga muncul scroll dan form terdorong ke bawah (dari screenshot)
+- Prompt: “Kalau buka /admin belum login arahkan ke login dulu, dan buat tampilan login pas di layar, jangan luber.”
+- Dipakai: admin/index.html (cek isLoggedIn lalu location.replace), css/pages/login.css (foto dibuat position absolute, min-height 100dvh)
+- Diubah: belum ada
+- Hasil: /admin langsung ke login kalau belum login, ke dashboard kalau sudah; tinggi login mengikuti layar tanpa scroll karena foto tidak lagi memengaruhi tinggi
+- Pengujian: belum dijalankan di browser
+- Bisa dijelaskan: belum — index.html memanggil isLoggedIn() lalu memilih tujuan; foto di-absolute-kan supaya tinggi baris grid hanya ditentukan panel form
+
+## Halaman kasir (menu, keranjang, metode bayar, dialog tersimpan)
+- Penulis: Afrel Z.M.
+- Tools AI: Claude Code (Sonnet 5.5)
+- Tanggal: 27/11/2026
+- Alur: Figma
+- Link Figma: https://www.figma.com/design/0HfeQPB6oNGQpqyynybN47/FP-web?node-id=58-2
+- Prompt: “Buatkan halaman kasir dari desain Figma ini (section Kasir: keranjang kosong, keranjang berisi, dialog Transaksi tersimpan).” Jawaban untuk pertanyaan AI: (1) daftar menu memakai `MENUS` di js/data/dummy-transactions.js, bukan 12 menu Figma, jadi harga mengikuti data dummy dashboard; (2) tombol Simpan Transaksi hanya menampilkan dialog, transaksi belum disimpan ke mana pun; (3) kategori chip: Kopi = Kopi Susu Roengpi, Es Kopi Gula Aren, Cafe Latte, Cappuccino, Es Americano; Non-Kopi = Es Teh Susu (Es Cokelat tidak ada di data dummy); Roti & Kue = Croissant Mentega, Roti Panggang Mentega (Roti Cokelat dan Pastry Pilihan tidak ada di data dummy).
+- Dipakai: admin/kasir.html, css/pages/kasir.css, js/pages/kasir.js; `export` ditambahkan pada `MENUS` di js/data/dummy-transactions.js; ikon dari Figma di assets/icons (kasir-plus, kasir-plus-sm, kasir-minus, kasir-cart-empty, kasir-pay-qris, kasir-pay-cash, kasir-pay-check, kasir-success); header memakai ulang css/layout.css dan auth-guard.js
+- Diubah: belum ada
+- Hasil AI vs desain: header, judul, chip kategori, kartu menu, panel Pesanan (keranjang kosong, total, metode bayar, tombol simpan), dan dialog mengikuti data Figma, belum dibandingkan visual dengan screenshot. Menu di Figma ada 12 dan harganya beda, di kode hanya 8 menu dummy. Versi HP dibuat AI sendiri (satu kolom, panel Pesanan di bawah menu) karena desain hanya desktop. Garis pemisah antar item keranjang, scroll daftar keranjang, pesan error "Pilih metode bayar dulu.", dan tombol Kosongkan yang hanya muncul saat keranjang berisi tidak ada di Figma atau diambil dari state-nya, jadi ditambah AI
+- Dibuat manual: belum ada
+- Pengujian: sintaks kasir.js dicek lewat Node; belum dijalankan di browser (menjalankan browser headless untuk screenshot ditolak izin)
+- Bisa dijelaskan: belum — keranjang disimpan sebagai objek menuId → jumlah, setiap perubahan menggambar ulang daftar menu dan panel pesanan; Simpan mengecek keranjang dan metode bayar lalu membuka dialog dan mengosongkan pesanan

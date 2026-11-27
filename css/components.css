@@ -1,0 +1,56 @@
+/* Komponen bersama: tombol, field form, pesan error. */
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font: 600 16px/24px var(--font-body);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--color-heading);
+}
+
+.field label {
+  display: block;
+  padding-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-heading);
+  font: 400 16px/24px var(--font-body);
+}
+
+.field input::placeholder {
+  color: var(--color-border);
+}
+
+.field input.is-invalid {
+  border-color: var(--color-error);
+}
+
+.field-error {
+  padding-top: 8px;
+  color: var(--color-error);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.field-error[hidden] {
+  display: none;
+}

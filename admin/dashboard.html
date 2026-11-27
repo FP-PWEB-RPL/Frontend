@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Dashboard — Roengpi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages/dashboard.css" />
+    <script type="module" src="../js/pages/dashboard.js"></script>
+  </head>
+  <body class="is-loading">
+    <header class="owner-header">
+      <div class="owner-header__inner">
+        <a class="brand" href="dashboard.html">
+          <img src="../assets/icons/logo.svg" alt="" width="30" height="30" />
+          Roengpi
+          <span class="badge">Owner</span>
+        </a>
+
+        <nav class="owner-nav" aria-label="Navigasi owner">
+          <a class="nav-link is-active" href="dashboard.html" aria-current="page">
+            <img src="../assets/icons/nav-dashboard.svg" alt="" width="18" height="18" />
+            Dashboard
+          </a>
+          <a class="nav-link" href="kasir.html">
+            <img src="../assets/icons/nav-kasir.svg" alt="" width="18" height="18" />
+            Kasir
+          </a>
+          <a class="nav-link" href="menu-edit.html">
+            <img src="../assets/icons/nav-menu.svg" alt="" width="18" height="18" />
+            Edit Menu
+          </a>
+        </nav>
+
+        <button class="nav-link logout" id="logout-btn" type="button">
+          <img src="../assets/icons/nav-logout.svg" alt="" width="18" height="18" />
+          Keluar
+        </button>
+      </div>
+    </header>
+
+    <main class="dash">
+      <div class="dash-top">
+        <div>
+          <p class="muted" id="today"></p>
+          <h1>Rekap penjualan</h1>
+        </div>
+        <div class="period" id="period" role="group" aria-label="Periode rekap">
+          <button type="button" data-period="hari" aria-pressed="true">Hari ini</button>
+          <button type="button" data-period="minggu" aria-pressed="false">Mingguan</button>
+          <button type="button" data-period="bulan" aria-pressed="false">Bulanan</button>
+          <button type="button" data-period="tahun" aria-pressed="false">Tahunan</button>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <section class="card card--dark total" aria-labelledby="total-label">
+          <p class="label" id="total-label"></p>
+          <p class="total-value" id="total-value"></p>
+          <p class="total-count" id="total-count"></p>
+        </section>
+
+        <section class="card split" aria-labelledby="split-title">
+          <h2 id="split-title">QRIS vs Tunai</h2>
+          <div class="split-bar" id="split-bar" role="img" aria-label="Perbandingan QRIS dan Tunai">
+            <span class="seg-qris" id="seg-qris"></span>
+            <span class="seg-tunai" id="seg-tunai"></span>
+          </div>
+          <div class="split-stats">
+            <div>
+              <p class="split-label"><span class="dot dot--qris"></span><img src="../assets/icons/qris.svg" alt="" width="16" height="16" />QRIS</p>
+              <p class="split-amount" id="qris-amount"></p>
+              <p class="muted" id="qris-meta"></p>
+            </div>
+            <div>
+              <p class="split-label"><span class="dot dot--tunai"></span><img src="../assets/icons/cash.svg" alt="" width="16" height="16" />Tunai</p>
+              <p class="split-amount" id="tunai-amount"></p>
+              <p class="muted" id="tunai-meta"></p>
+            </div>
+          </div>
+        </section>
+
+        <div class="charts">
+          <section class="card" aria-labelledby="chart-total-title">
+            <div class="chart-head">
+              <h2 id="chart-total-title">Pemasukan</h2>
+              <p class="chart-sum" id="sum-total"></p>
+            </div>
+            <div class="chart chart--total" id="chart-total"></div>
+          </section>
+          <section class="card" aria-labelledby="chart-qris-title">
+            <div class="chart-head">
+              <h2 id="chart-qris-title">QRIS</h2>
+              <p class="chart-sum" id="sum-qris"></p>
+            </div>
+            <div class="chart chart--qris" id="chart-qris"></div>
+          </section>
+          <section class="card" aria-labelledby="chart-tunai-title">
+            <div class="chart-head">
+              <h2 id="chart-tunai-title">Tunai</h2>
+              <p class="chart-sum" id="sum-tunai"></p>
+            </div>
+            <div class="chart chart--tunai" id="chart-tunai"></div>
+          </section>
+        </div>
+
+        <section class="card recent" aria-labelledby="recent-title">
+          <h2 id="recent-title">Transaksi terbaru</h2>
+          <ul class="tx-list" id="tx-list"></ul>
+        </section>
+
+        <div class="shortcuts">
+          <a class="shortcut" href="kasir.html">
+            <span class="shortcut-icon"><img src="../assets/icons/shortcut-kasir.svg" alt="" width="20" height="20" /></span>
+            <span class="shortcut-text">
+              <span class="shortcut-title">Buka Kasir</span><br />
+              <span class="muted">Catat pesanan pembeli</span>
+            </span>
+            <img src="../assets/icons/chevron-right.svg" alt="" width="20" height="20" />
+          </a>
+          <a class="shortcut" href="menu-edit.html">
+            <span class="shortcut-icon"><img src="../assets/icons/shortcut-menu.svg" alt="" width="20" height="20" /></span>
+            <span class="shortcut-text">
+              <span class="shortcut-title">Edit Menu</span><br />
+              <span class="muted">Tambah, ubah, hapus menu</span>
+            </span>
+            <img src="../assets/icons/chevron-right.svg" alt="" width="20" height="20" />
+          </a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

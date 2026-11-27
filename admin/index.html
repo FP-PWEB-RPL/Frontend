@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Admin — Roengpi</title>
+    <script type="module">
+      // Pintu masuk /admin: sudah login -> dashboard, belum -> halaman login
+      import { isLoggedIn } from "../js/auth-guard.js";
+      location.replace(isLoggedIn() ? "dashboard.html" : "login.html");
+    </script>
+  </head>
+  <body>
+    <noscript><p><a href="login.html">Lanjut ke halaman login</a></p></noscript>
+  </body>
+</html>
