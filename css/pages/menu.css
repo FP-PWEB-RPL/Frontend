@@ -1,0 +1,709 @@
+/*
+ * Roengpi — gaya tampilan khusus halaman Menu (menu.html)
+ *
+ * 1. Token: warna, font, transisi
+ * 2. Dasar: reset & elemen HTML
+ * 3. Komponen: ikon, logo, eyebrow, tombol, chip filter, kartu menu, skeleton, tampilan kosong
+ * 4. Layout: header publik & footer
+ * 5. Halaman: Menu
+ *
+ * Breakpoint: 640px (HP besar), 768px (tablet), 1024px (laptop).
+ * Efek hover hanya aktif di perangkat yang punya mouse/trackpad.
+ */
+
+/* ========== 1. Token ========== */
+
+:root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+
+  /* Palet coklat krem Roengpi */
+  --paper: #fcf8f0;
+  --cream: #f4ebda;
+  --sand: #e6d6bb;
+  --latte: #c9ad88;
+  --taupe: #6f5a48;
+  --caramel: #9a5b30;
+  --mocha: #6b4128;
+  --bean: #3b2417;
+  --espresso: #261710;
+  --footer-muted: #a38d75;
+
+  /* Versi transparan */
+  --sand-60: rgb(230 214 187 / 0.6);
+  --sand-70: rgb(230 214 187 / 0.7);
+  --cream-95: rgb(244 235 218 / 0.95);
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --colors:
+    color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+/* ========== 2. Dasar ========== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: var(--font-sans);
+  background: var(--cream);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--espresso);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+strong {
+  font-weight: 600;
+}
+
+button,
+input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+fieldset {
+  min-width: 0;
+}
+
+::placeholder {
+  color: var(--latte);
+  opacity: 1;
+}
+
+::selection {
+  background: var(--latte);
+  color: var(--espresso);
+}
+
+:focus-visible {
+  outline: 2px solid var(--caramel);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ========== 3. Komponen ========== */
+
+/* --- Ikon (SVG garis, gaya Lucide) --- */
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Ikon yang belum diisi js/ui.js tetap seukuran ikon (bukan 300×150 bawaan SVG). */
+:where(svg[data-icon]) {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.i-4 {
+  width: 1rem;
+  height: 1rem;
+}
+
+.i-5 {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.i-6 {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* --- Logo --- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.logo__text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--espresso);
+}
+
+.logo--light .logo__text {
+  color: var(--cream);
+}
+
+/* --- Teks kecil di atas judul --- */
+.eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--caramel);
+}
+
+/* --- Tombol --- */
+.btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 1.25rem;
+  border-radius: 0.75rem;
+  font-size: 15px;
+  font-weight: 600;
+  user-select: none;
+  transition: var(--colors);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+}
+
+.btn-sm {
+  height: 2.5rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.btn-lg {
+  height: 3.5rem;
+  padding-inline: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--bean);
+  color: var(--cream);
+}
+
+.btn-secondary {
+  border: 1px solid var(--latte);
+  background: var(--paper);
+  color: var(--bean);
+}
+
+.btn-ghost {
+  color: var(--bean);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled) {
+    background: var(--espresso);
+  }
+
+  .btn-secondary:hover:not(:disabled),
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--sand-60);
+  }
+}
+
+/* --- Chip filter kategori --- */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+  border: 1px solid var(--latte);
+  border-radius: 9999px;
+  background: var(--paper);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--bean);
+  transition: var(--colors);
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"] {
+  border-color: var(--bean);
+  background: var(--bean);
+  color: var(--cream);
+}
+
+@media (hover: hover) {
+  .chip:not([aria-pressed="true"], [aria-checked="true"]):hover {
+    background: var(--sand-60);
+  }
+}
+
+/* --- Kartu menu (teks saja, tanpa foto) --- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.menu-card {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid var(--sand);
+  border-radius: 1rem;
+  background: var(--paper);
+}
+
+.menu-card__cat,
+.kicker {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--caramel);
+}
+
+.menu-card__name {
+  margin-top: 0.5rem;
+  overflow-wrap: break-word;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.375;
+  color: var(--espresso);
+}
+
+.menu-card__price {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--mocha);
+}
+
+/* Kerangka saat memuat */
+.skeleton {
+  padding: 1rem;
+  border: 1px solid var(--sand);
+  border-radius: 1rem;
+  background: var(--paper);
+}
+
+.skeleton__bar {
+  border-radius: 0.25rem;
+  background: var(--sand-70);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.skeleton__bar:nth-child(1) {
+  width: 3.5rem;
+  height: 0.625rem;
+}
+
+.skeleton__bar:nth-child(2) {
+  width: 80%;
+  height: 1rem;
+  margin-top: 0.75rem;
+}
+
+.skeleton__bar:nth-child(3) {
+  width: 60%;
+  height: 1rem;
+  margin-top: 0.5rem;
+}
+
+.skeleton__bar:nth-child(4) {
+  width: 33.333%;
+  height: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* --- Tampilan kosong --- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3.5rem 1.5rem;
+  border: 1px dashed var(--latte);
+  border-radius: 1.5rem;
+  text-align: center;
+}
+
+.empty__icon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--sand);
+  color: var(--mocha);
+}
+
+.empty__icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.empty__title {
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.empty__text {
+  max-width: 24rem;
+  margin-top: 0.5rem;
+  font-size: 15px;
+  line-height: 1.625;
+  color: var(--taupe);
+}
+
+.empty__action {
+  margin-top: 1.5rem;
+}
+
+/* ========== 4. Layout ========== */
+
+.public-page {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.public-page > main {
+  flex: 1 0 auto;
+}
+
+/* --- Header publik --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: calc(4rem + 1px);
+  border-bottom: 1px solid var(--sand);
+  background: var(--cream-95);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.site-header__inner {
+  display: flex;
+  height: 4rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  margin-right: -0.75rem;
+}
+
+.site-nav a {
+  position: relative;
+  display: flex;
+  height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.75rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--taupe);
+  transition: var(--colors);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--espresso);
+}
+
+.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0.375rem;
+  height: 0.125rem;
+  border-radius: 9999px;
+  background: var(--caramel);
+}
+
+@media (hover: hover) {
+  .site-nav a:hover {
+    color: var(--espresso);
+  }
+}
+
+/* --- Footer --- */
+.site-footer {
+  margin-top: 5rem;
+  background: var(--espresso);
+  color: var(--cream);
+}
+
+.footer__grid {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .footer__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .footer__brand {
+    grid-column: span 5 / span 5;
+  }
+
+  .footer__visit {
+    grid-column: span 4 / span 4;
+  }
+
+  .footer__contact {
+    grid-column: span 3 / span 3;
+  }
+}
+
+.footer__tagline {
+  max-width: 20rem;
+  margin-top: 1rem;
+  font-size: 15px;
+  line-height: 1.625;
+  color: var(--latte);
+}
+
+.footer__heading {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--latte);
+}
+
+.footer__address {
+  margin-top: 0.75rem;
+  font-size: 15px;
+  line-height: 1.625;
+}
+
+.footer__hours {
+  margin-top: 0.5rem;
+  font-size: 15px;
+  color: var(--latte);
+}
+
+.footer__links {
+  margin-top: 0.75rem;
+  font-size: 15px;
+}
+
+.footer__links li + li {
+  margin-top: 0.25rem;
+}
+
+.footer__links a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer__links .icon {
+  color: var(--latte);
+}
+
+.footer__bottom {
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.footer__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--footer-muted);
+}
+
+.footer__login {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.25rem;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .footer__links a:hover {
+    text-decoration: underline;
+  }
+
+  .footer__login:hover {
+    color: var(--cream);
+    text-decoration: underline;
+  }
+}
+
+/* ========== 5. Halaman: Menu ========== */
+
+.menu-page {
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+}
+
+.menu-page__title {
+  margin-top: 0.75rem;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--espresso);
+}
+
+.menu-page__lead {
+  max-width: 32rem;
+  margin-top: 1rem;
+  font-size: 17px;
+  line-height: 1.625;
+  color: var(--taupe);
+}
+
+.menu-page__filters {
+  margin-top: 1.75rem;
+}
+
+.menu-page__results {
+  margin-top: 1.5rem;
+}
+
+.menu-page__results > .empty {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .menu-page {
+    padding-top: 3.5rem;
+  }
+
+  .menu-page__title {
+    font-size: 3.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton__bar {
+    animation: none;
+  }
+}

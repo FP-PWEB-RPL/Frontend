@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menu · Roengpi</title>
+    <meta
+      name="description"
+      content="Menu terbaru Roengpi: kopi, non-kopi, roti, dan kue lengkap dengan harga."
+    />
+    <meta name="theme-color" content="#f4ebda" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233b2417'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' transform='rotate(32 16 16)' fill='%23f4ebda'/%3E%3Cpath d='M12.2 22.2c4.8-4.4 2.4-6.6 7.4-12.2' stroke='%233b2417' stroke-width='1.9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Hanken+Grotesk:wght@400..700&display=swap"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/config.js"></script>
+    <script src="./js/store.js"></script>
+  </head>
+  <body class="public-page" data-page="menu">
+    <header class="site-header" data-layout="public-header"></header>
+
+    <main>
+      <div class="container menu-page">
+        <p class="eyebrow">Menu terbaru</p>
+        <h1 class="menu-page__title">Menu Roengpi</h1>
+        <p class="menu-page__lead">
+          Harga dalam rupiah. Pesan langsung di kasir atau tanya dulu lewat WhatsApp.
+        </p>
+
+        <!-- Filter kategori & daftar menu diisi js/pages/menu.js -->
+        <div
+          class="chip-group menu-page__filters"
+          id="menu-filters"
+          role="group"
+          aria-label="Kategori menu"
+          hidden
+        ></div>
+        <div class="menu-page__results" id="menu-results" aria-busy="true"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer" data-layout="footer"></footer>
+
+    <script src="./js/ui.js"></script>
+    <script src="./js/pages/menu.js"></script>
+  </body>
+</html>
