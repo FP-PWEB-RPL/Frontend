@@ -158,8 +158,48 @@ Tiga baris pertama (Prompt, Dipakai, Diubah) tetap ada karena itu format wajib.
 - Link Figma: https://www.figma.com/design/0HfeQPB6oNGQpqyynybN47/FP-web?node-id=58-2
 - Prompt: “Buatkan halaman kasir dari desain Figma ini (section Kasir: keranjang kosong, keranjang berisi, dialog Transaksi tersimpan).” Jawaban untuk pertanyaan AI: (1) daftar menu memakai `MENUS` di js/data/dummy-transactions.js, bukan 12 menu Figma, jadi harga mengikuti data dummy dashboard; (2) tombol Simpan Transaksi hanya menampilkan dialog, transaksi belum disimpan ke mana pun; (3) kategori chip: Kopi = Kopi Susu Roengpi, Es Kopi Gula Aren, Cafe Latte, Cappuccino, Es Americano; Non-Kopi = Es Teh Susu (Es Cokelat tidak ada di data dummy); Roti & Kue = Croissant Mentega, Roti Panggang Mentega (Roti Cokelat dan Pastry Pilihan tidak ada di data dummy).
 - Dipakai: admin/kasir.html, css/pages/kasir.css, js/pages/kasir.js; `export` ditambahkan pada `MENUS` di js/data/dummy-transactions.js; ikon dari Figma di assets/icons (kasir-plus, kasir-plus-sm, kasir-minus, kasir-cart-empty, kasir-pay-qris, kasir-pay-cash, kasir-pay-check, kasir-success); header memakai ulang css/layout.css dan auth-guard.js
-- Diubah: belum ada
+- Diubah: ikon QRIS dan Tunai di metode bayar tidak muncul (dari screenshot Afrel) karena path `url()` di variabel CSS dibaca dari css/pages, bukan dari HTML; path ditaruh langsung di kasir.css lewat kelas `pay-icon--qris` dan `pay-icon--tunai`
 - Hasil AI vs desain: header, judul, chip kategori, kartu menu, panel Pesanan (keranjang kosong, total, metode bayar, tombol simpan), dan dialog mengikuti data Figma, belum dibandingkan visual dengan screenshot. Menu di Figma ada 12 dan harganya beda, di kode hanya 8 menu dummy. Versi HP dibuat AI sendiri (satu kolom, panel Pesanan di bawah menu) karena desain hanya desktop. Garis pemisah antar item keranjang, scroll daftar keranjang, pesan error "Pilih metode bayar dulu.", dan tombol Kosongkan yang hanya muncul saat keranjang berisi tidak ada di Figma atau diambil dari state-nya, jadi ditambah AI
 - Dibuat manual: belum ada
-- Pengujian: sintaks kasir.js dicek lewat Node; belum dijalankan di browser (menjalankan browser headless untuk screenshot ditolak izin)
+- Pengujian: sintaks kasir.js dicek lewat Node; dibuka Afrel di browser, keranjang dan pilihan QRIS tampil benar tapi ikon metode bayar hilang, sudah diperbaiki dan perlu dicek ulang
 - Bisa dijelaskan: belum — keranjang disimpan sebagai objek menuId → jumlah, setiap perubahan menggambar ulang daftar menu dan panel pesanan; Simpan mengecek keranjang dan metode bayar lalu membuka dialog dan mengosongkan pesanan
+
+## Ngurusin conflict
+- Penulis: Afrel Z.M.
+- Tools AI: Claude Code (Sonnet 5.5)
+- Tanggal: 27/11/2026
+- Alur: Revisi
+- Kondisi sebelum: `git pull` konflik di js/pages/dashboard.js dan js/pages/login.js; beranda dan 404 hasil merge memanggil file yang tidak ada (css/style.css, js/store.js, js/ui.js, js/pages/beranda.js) sehingga halaman rusak
+- Prompt: “Fix conflict ini. Logic dan variabel commit temanku disamakan dengan punyaku supaya tidak crash.”
+- Dipakai: js/pages/dashboard.js dan js/pages/login.js memakai versi sendiri; beranda dan 404 disambungkan ke css/pages/index.css dan js/pages/homepage.js (jadi ES module); js/config.js jadi export; js/public-layout.js dan js/utils/icons.js baru untuk header, footer, dan ikon; `category` ditambahkan di MENUS (js/data/dummy-transactions.js) dan dipakai kasir.js; gaya 404 ditambah di css/pages/index.css; dashboard.html di root dihapus karena kembar admin/dashboard.html
+- Diubah: DEMO_ACCOUNT di js/config.js dibuang karena login sendiri tidak mengecek akun
+- Hasil: file yang dipanggil index.html dan 404.html semua ada; "Yang sering dipesan" dihitung dari data dummy (top 3 terjual)
+- Pengujian: sintaks semua file JS dicek lewat Node dan perhitungan top 3 dicoba; belum dijalankan di browser
+- Bisa dijelaskan: belum — homepage.js mengisi teks toko dari SHOP, menghitung jumlah terjual per menu dari data dummy, lalu menampilkan 3 teratas
+
+## Halaman edit menu (tambah, ubah, hapus)
+- Penulis: Afrel Z.M.
+- Tools AI: Claude Code (Sonnet 5.5)
+- Tanggal: 27/11/2026
+- Alur: Figma
+- Link Figma: https://www.figma.com/design/0HfeQPB6oNGQpqyynybN47/FP-web?node-id=61-3
+- Prompt: “Buatkan halaman edit menu dari desain Figma ini (daftar menu, dialog Tambah menu, dialog Hapus menu?).”
+- Dipakai: admin/menu-edit.html, css/pages/menu-edit.css, js/pages/menu-edit.js, js/data/menu-store.js (baru, menyimpan daftar menu di localStorage); kasir.js dan homepage.js sekarang membaca menu dari menu-store.js; css `.chips` dipindah dari kasir.css ke components.css; ikon dari Figma di assets/icons (menu-add, menu-edit, menu-delete, menu-close)
+- Diubah: belum ada
+- Hasil AI vs desain: header, judul, chip kategori, kartu menu (kategori, nama, harga, Edit, Hapus), dialog Tambah menu, dan dialog Hapus mengikuti data Figma, belum dibandingkan visual dengan screenshot. Daftar awal 8 menu dummy (Figma 11 menu), jadi subjudul "8 menu" dan angkanya ikut berubah saat menu ditambah/dihapus. Tombol Edit memakai dialog yang sama dengan Tambah (judul "Ubah menu"), karena Figma hanya punya dialog Tambah. Aturan form (nama 2–40 karakter dan tidak boleh kembar, harga bilangan bulat minimal Rp 1.000) dan versi HP (kartu 1–4 kolom) dibuat AI sendiri, tidak ada di Figma
+- Dibuat manual: belum ada
+- Pengujian: sintaks semua file JS dicek lewat Node; menu-store dicoba dengan localStorage tiruan (awal 8 menu, simpan jadi 9, data rusak kembali ke 8); belum dijalankan di browser
+- Bisa dijelaskan: belum — halaman membaca daftar menu dari menu-store, menggambar kartu per kategori; Simpan memvalidasi form lalu menambah atau mengubah menu dan menyimpannya; Hapus meminta konfirmasi dulu, lalu Kasir dan Beranda membaca daftar yang sama
+
+## Sembunyikan login owner + proteksi bot di halaman login
+- Penulis: Afrel Z.M.
+- Tools AI: Claude Code (Sonnet 5.5)
+- Tanggal: 27/11/2026
+- Alur: Revisi
+- Kondisi sebelum: link "Login Owner" tampil di footer semua halaman publik; form login tidak punya proteksi bot. Situs rencananya dijadikan PWA di HP, jadi shortcut keyboard tidak bisa dipakai
+- Prompt: “Cara menyembunyikan login page admin yang bagus? Niatnya dijadikan PWA mobile. Tambahkan juga proteksi bot.”
+- Dipakai: js/public-layout.js (link login dihapus, diganti ketuk tulisan © 5x dalam 1,5 detik untuk ke admin/login.html); admin/login.html (kolom honeypot tersembunyi); js/pages/login.js (cek honeypot, cek waktu isi minimal 1 detik, kunci 60 detik setelah 5x gagal lewat localStorage, kunci dihapus saat berhasil)
+- Diubah: belum ada
+- Hasil: tidak ada link login yang terlihat di halaman publik; login hanya bisa dibuka lewat ketukan rahasia atau mengetik URL. Form menolak submit yang mengisi honeypot, terlalu cepat, atau setelah 5 kali ditolak. Kelas CSS .footer__login di css/pages/index.css sekarang tidak terpakai (belum dihapus)
+- Pengujian: sintaks login.js dan public-layout.js dicek lewat Node; belum dijalankan di browser
+- Bisa dijelaskan: belum — footer menghitung ketukan di tulisan © lalu pindah ke login; login.js menolak submit mencurigakan dan menyimpan jumlah gagal + waktu kunci di localStorage. Semua ini sisi klien dan bisa dilewati lewat devtools, jadi proteksi sungguhan menunggu Firebase App Check / Auth

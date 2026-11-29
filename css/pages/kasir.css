@@ -22,30 +22,6 @@
   padding-top: 24px;
 }
 
-/* Chip kategori */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chips button {
-  height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-primary);
-  font: 600 14px/20px var(--font-body);
-  cursor: pointer;
-}
-
-.chips button[aria-pressed="true"] {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-bg);
-}
-
 /* Daftar menu */
 .menu-list {
   display: grid;
@@ -299,8 +275,19 @@
   width: 24px;
   height: 24px;
   background: currentColor;
-  -webkit-mask: var(--icon) center / contain no-repeat;
-  mask: var(--icon) center / contain no-repeat;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+/* Path url() dihitung dari file CSS ini, bukan dari HTML */
+.pay-icon--qris {
+  -webkit-mask-image: url(../../assets/icons/kasir-pay-qris.svg);
+  mask-image: url(../../assets/icons/kasir-pay-qris.svg);
+}
+
+.pay-icon--tunai {
+  -webkit-mask-image: url(../../assets/icons/kasir-pay-cash.svg);
+  mask-image: url(../../assets/icons/kasir-pay-cash.svg);
 }
 
 .pay-check {

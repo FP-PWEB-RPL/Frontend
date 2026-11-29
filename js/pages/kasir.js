@@ -1,16 +1,15 @@
 // Kasir owner: pilih menu, atur jumlah, pilih metode bayar, simpan transaksi.
 // Sementara memakai menu dummy dan transaksi belum dikirim ke mana-mana.
 import { requireLogin, logout } from "../auth-guard.js";
-import { MENUS } from "../data/dummy-transactions.js";
+import { getMenus } from "../data/menu-store.js";
 import { formatRupiah } from "../utils/format.js";
 
 // Belum login -> dilempar ke halaman login, sudah -> halaman ditampilkan
 requireLogin();
 
-// Kategori tiap menu (belum ada di data menu); kunci = menuId
-const CATEGORY = { m1: "kopi", m2: "kopi", m3: "kopi", m4: "kopi", m5: "kopi", m6: "nonkopi", m7: "roti", m8: "roti" };
 const METHOD_LABEL = { qris: "QRIS", tunai: "Tunai" };
 
+const MENUS = getMenus();
 const cart = {}; // menuId -> jumlah
 let category = "semua";
 
@@ -33,7 +32,7 @@ function stepperHtml(m, qty) {
 
 // Daftar menu sesuai kategori terpilih; menu yang sudah di keranjang memakai stepper, sisanya tombol +
 function renderMenu() {
-  const list = MENUS.filter((m) => category === "semua" || CATEGORY[m.menuId] === category);
+  const list = MENUS.filter((m) => category === "semua" || m.category === category);
   $("menu-list").innerHTML = list
     .map((m) => {
       const qty = cart[m.menuId] || 0;

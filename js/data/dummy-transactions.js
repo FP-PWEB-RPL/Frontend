@@ -1,14 +1,14 @@
 // Data transaksi palsu selama backend belum ada. Bentuknya sama dengan koleksi `transactions` di PLAN §4.
 // TODO backend: hapus file ini, ambil data dari js/services/transaction-service.js.
 export const MENUS = [
-  { menuId: "m1", name: "Kopi Susu Roengpi", price: 18000 },
-  { menuId: "m2", name: "Cafe Latte", price: 22000 },
-  { menuId: "m3", name: "Cappuccino", price: 24000 },
-  { menuId: "m4", name: "Es Kopi Gula Aren", price: 24000 },
-  { menuId: "m5", name: "Es Americano", price: 20000 },
-  { menuId: "m6", name: "Es Teh Susu", price: 17000 },
-  { menuId: "m7", name: "Croissant Mentega", price: 29000 },
-  { menuId: "m8", name: "Roti Panggang Mentega", price: 19000 },
+  { menuId: "m1", name: "Kopi Susu Roengpi", price: 18000, category: "kopi" },
+  { menuId: "m2", name: "Cafe Latte", price: 22000, category: "kopi" },
+  { menuId: "m3", name: "Cappuccino", price: 24000, category: "kopi" },
+  { menuId: "m4", name: "Es Kopi Gula Aren", price: 24000, category: "kopi" },
+  { menuId: "m5", name: "Es Americano", price: 20000, category: "kopi" },
+  { menuId: "m6", name: "Es Teh Susu", price: 17000, category: "nonkopi" },
+  { menuId: "m7", name: "Croissant Mentega", price: 29000, category: "roti" },
+  { menuId: "m8", name: "Roti Panggang Mentega", price: 19000, category: "roti" },
 ];
 const DAYS = 365;
 const OPEN_HOUR = 10;

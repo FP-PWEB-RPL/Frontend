@@ -37,17 +37,62 @@ function isFilled(input, message) {
   return true;
 }
 
-// Saat form dikirim: cek email dan kata sandi terisi, kalau lolos tandai login lalu ke dashboard
+// Proteksi bot sisi klien: jebakan honeypot, waktu isi minimal, dan kunci sementara setelah 5x gagal.
+// Ini hanya pagar kecil (bisa dilewati lewat devtools). TODO backend: Firebase App Check / reCAPTCHA + batas percobaan Firebase Auth.
+const MAX_FAILS = 5;
+const LOCK_MS = 60_000;
+const MIN_FILL_MS = 1000;
+const LOCK_KEY = "loginLock";
+const openedAt = Date.now();
+
+// Ambil status gagal {fails, until} dari localStorage; data rusak dianggap kosong
+function readLock() {
+  try {
+    return JSON.parse(localStorage.getItem(LOCK_KEY)) ?? { fails: 0, until: 0 };
+  } catch {
+    return { fails: 0, until: 0 };
+  }
+}
+
+// Catat satu percobaan gagal; setelah MAX_FAILS kali, kunci form selama LOCK_MS
+function recordFail() {
+  const lock = readLock();
+  lock.fails++;
+  if (lock.fails >= MAX_FAILS) {
+    lock.until = Date.now() + LOCK_MS;
+    lock.fails = 0;
+  }
+  localStorage.setItem(LOCK_KEY, JSON.stringify(lock));
+}
+
+// Saat form dikirim: tolak bot dan kunci sementara, cek email dan kata sandi terisi, kalau lolos tandai login lalu ke dashboard
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   clearError(email);
   clearError(password);
 
+  const wait = readLock().until - Date.now();
+  if (wait > 0) {
+    showError(password, `Terlalu banyak percobaan. Coba lagi ${Math.ceil(wait / 1000)} detik lagi.`);
+    return;
+  }
+
+  // Honeypot terisi atau form dikirim terlalu cepat = kemungkinan bot
+  if (form.website.value !== "" || Date.now() - openedAt < MIN_FILL_MS) {
+    recordFail();
+    showError(password, "Permintaan ditolak. Muat ulang halaman lalu coba lagi.");
+    return;
+  }
+
   const emailOk = isFilled(email, "Email wajib diisi.");
   const passwordOk = isFilled(password, "Kata sandi wajib diisi.");
-  if (!emailOk || !passwordOk) return;
+  if (!emailOk || !passwordOk) {
+    recordFail();
+    return;
+  }
 
   // TODO backend: ganti dengan signInWithEmailAndPassword dari Firebase Auth
+  localStorage.removeItem(LOCK_KEY);
   setLoggedIn();
   location.href = "dashboard.html";
 });
