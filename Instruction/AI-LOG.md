@@ -26,9 +26,12 @@ Format entri:
 
 ## Daftar entri
 
+## Daftar entri
+
 | No | Tugas | Alur | File utama | Tanggal |
 |----|-------|------|------------|---------|
-| 1 | _(isi)_ | Figma / Revisi | _(isi)_ | _(isi)_ |
+| 1 | UI_Menu-Homapage-Login | Figma / Revisi | | 25/11/2026 |
+| 2 | Pemisahan `style.css` ke arsitektur CSS modular | Revisi | `css/base.css`, `css/components.css`, `css/layout.css`, `css/pages/*.css` | 30/11/2026 |
 
 ---
 
@@ -72,39 +75,18 @@ Tiga baris pertama (Prompt, Dipakai, Diubah) tetap ada karena itu format wajib.
 - Bisa dijelaskan: <ya/belum> — <satu kalimat cara kerja perubahan ini>
 ```
 
-### Contoh pengisian (hapus sebelum dikumpulkan)
+AI-LOG AHMAD BALYA MALKAN
 
-```md
-## Form tambah transaksi
-- Penulis: Afrel
-- Tools AI: Claude Code (Sonnet 5.5)
-- Tanggal: 23/11/2026
-- Alur: Figma
-- Link Figma: https://www.figma.com/design/xxxx?node-id=12-34
-- Prompt: “Buat form tambah transaksi sesuai frame ini, HTML/CSS/JS murni, mobile 360px.”
-- Dipakai: struktur form dan styling kartu di index.html, styles.css
-- Diubah: validasi nominal ditulis ulang sendiri di script.js (hasil AI menerima angka negatif); warna tombol disamakan dengan token Figma
-- Hasil AI vs desain: layout sesuai; jarak antar field dan font label meleset, diperbaiki manual
-- Dibuat manual: perhitungan saldo dan penyimpanan ke localStorage
-- Pengujian: Chrome DevTools 360px dan 1280px; nominal kosong, 0, dan negatif menampilkan pesan error
-- Bisa dijelaskan: ya — submit membaca input, divalidasi, lalu dimasukkan ke array transaksi dan dirender ulang
-```
-
----
-
-## Entri
-
-<!-- Tambahkan entri baru di bawah garis ini, paling bawah = paling baru -->
-
-## README repo GitHub
-- Penulis: Afrel Z.M.
-- Tools AI: Claude Code (Sonnet 5.5)
-- Tanggal: 24/11/2026
+md
+## Pemisahan style.css ke arsitektur CSS modular
+- Penulis: Ahmad Balya Malkan
+- Tools AI: Gemini
+- Tanggal: 30/11/2026
 - Alur: Revisi
-- Kondisi sebelum: README.md masih kosong (hanya dibuat saat membuat struktur folder)
-- Prompt: “Buatkan README untuk repo GitHub, isi dengan scope, struktur, dan perkiraan output.”
-- Dipakai: seluruh isi README.md, disusun dari Instruction/PLAN.md (halaman, struktur folder, kontrak data, aturan akses)
-- Diubah: belum ada
-- Hasil: README berisi tujuan dan scope, tabel halaman, struktur folder, perkiraan hasil tiap halaman, kontrak data Firestore, cara menjalankan, dan tim
-- Pengujian: belum ada (hanya teks, tidak dijalankan); isi dicocokkan dengan PLAN.md, tabel tim masih usulan dari PLAN §12
-- Bisa dijelaskan: belum — perlu dibaca dan dikonfirmasi Afrel
+- Kondisi sebelum: Seluruh aturan gaya tampilan Roengpi masih menyatu dalam satu file `style.css` dan sebagian menumpuk di `css/pages/index.css`, sementara `css/pages/menu.css` masih kosong dan halaman `404.html` belum memiliki file CSS halaman tersendiri.
+- Prompt: “nah dari kode ini, kan langsung jadi 1. pisahin kode css nya berdasarkan file css di file css zip diatas”
+- Dipakai: Seluruh aturan dari `style.css` dipisah ke `css/base.css` (token `:root` & reset elemen dasar), `css/components.css` (tombol, chip, form, kartu menu, skeleton, empty state, modal, toast, panel), `css/layout.css` (header publik, footer, header owner, page-head), serta CSS spesifik halaman di `css/pages/index.css`, `css/pages/menu.css`, `css/pages/login.css`, `css/pages/dashboard.css`, `css/pages/kasir.css`, `css/pages/menu-edit.css`, dan file baru `css/pages/404.css`.
+- Diubah: Aturan `@media (prefers-reduced-motion: reduce)` untuk `.skeleton__bar` yang semula berada di baris paling bawah `style.css` dipindahkan ke `css/components.css` tepat setelah `@keyframes pulse` agar tetap berada satu konteks dengan komponen skeleton; `css/pages/home.css` dibiarkan kosong karena `index.html` memakai `css/pages/index.css`.
+- Hasil: Kode CSS terbagi rapi berdasarkan cakupan (global → layout → komponen → halaman spesifik) tanpa duplikasi aturan antarhalaman.
+- Pengujian: Belum dijalankan di browser; perlu menyesuaikan urutan `<link>` di `<head>` tiap file HTML (terutama `index.html`, `menu.html`, dan `404.html`) serta memastikan nama class pada markup `admin/*.html` sesuai dengan CSS hasil pemisahan.
+- Bisa dijelaskan: belum — CSS dipisah berdasarkan tingkat cakupannya (`base.css` untuk variabel dan reset, `layout.css` untuk struktur header/footer, `components.css` untuk elemen UI berulang, dan `css/pages/*.css` untuk gaya khusus satu halaman) lalu dimuat berurutan di `<head>` dari umum ke khusus.

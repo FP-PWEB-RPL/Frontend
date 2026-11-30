@@ -1,0 +1,167 @@
+/*
+ * Roengpi — base.css
+ * Token desain (warna, font, bayangan, transisi), reset browser, dan elemen HTML dasar.
+ */
+
+/* ========== 1. Token ========== */
+
+:root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+
+  /* Palet coklat krem Roengpi */
+  --paper: #fcf8f0;
+  --cream: #f4ebda;
+  --sand: #e6d6bb;
+  --latte: #c9ad88;
+  --taupe: #6f5a48;
+  --caramel: #9a5b30;
+  --mocha: #6b4128;
+  --bean: #3b2417;
+  --espresso: #261710;
+  --ok: #4a6338;
+  --ok-soft: #e4ebd3;
+  --danger: #a23a29;
+  --danger-strong: #8a2f20;
+  --danger-soft: #f7ddd4;
+  --footer-muted: #a38d75;
+
+  /* Versi transparan */
+  --sand-40: rgb(230 214 187 / 0.4);
+  --sand-50: rgb(230 214 187 / 0.5);
+  --sand-60: rgb(230 214 187 / 0.6);
+  --sand-70: rgb(230 214 187 / 0.7);
+  --cream-95: rgb(244 235 218 / 0.95);
+  --latte-60: rgb(201 173 136 / 0.6);
+  --danger-30: rgb(162 58 41 / 0.3);
+  --danger-40: rgb(162 58 41 / 0.4);
+  --overlay: rgb(38 23 16 / 0.55);
+
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --colors:
+    color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+/* ========== 2. Dasar ========== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: var(--font-sans);
+  background: var(--cream);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--espresso);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+strong {
+  font-weight: 600;
+}
+
+button,
+input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+fieldset {
+  min-width: 0;
+}
+
+::placeholder {
+  color: var(--latte);
+  opacity: 1;
+}
+
+::selection {
+  background: var(--latte);
+  color: var(--espresso);
+}
+
+:focus-visible {
+  outline: 2px solid var(--caramel);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
