@@ -1,71 +1,112 @@
-/* Login owner. Akun demo ada di js/config.js (DEMO_ACCOUNT). */
-(function () {
-  const form = document.getElementById("login-form");
-  const email = document.getElementById("email");
-  const password = document.getElementById("password");
-  const toggle = document.getElementById("toggle-password");
-  const submit = document.getElementById("login-submit");
-  const formError = document.getElementById("login-error");
-  const formErrorText = document.getElementById("login-error-text");
+// Halaman login (sementara tanpa backend): cek form terisi, lalu pindah ke dashboard.
+import { isLoggedIn, setLoggedIn } from "../auth-guard.js";
 
-  function validate() {
-    const errors = {};
-    const emailValue = email.value.trim();
-    if (!emailValue) errors.email = "Email wajib diisi.";
-    else if (!/^\S+@\S+\.\S+$/.test(emailValue))
-      errors.email = "Format email belum benar, contoh: nama@roengpi.id";
-    if (!password.value) errors.password = "Kata sandi wajib diisi.";
-    else if (password.value.length < 6) errors.password = "Kata sandi minimal 6 karakter.";
-    return errors;
+// Kalau sudah login, tidak perlu mengisi form lagi: langsung ke dashboard
+if (isLoggedIn()) location.replace("dashboard.html");
+
+const form = document.getElementById("login-form");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const toggleBtn = document.getElementById("toggle-password");
+const toggleIcon = document.getElementById("toggle-icon");
+
+// Tampilkan pesan error di bawah input dan tandai input merah
+function showError(input, message) {
+  const error = document.getElementById(`${input.id}-error`);
+  error.textContent = message;
+  error.hidden = false;
+  input.classList.add("is-invalid");
+  input.setAttribute("aria-invalid", "true");
+}
+
+// Hapus pesan error dan tanda merah dari input
+function clearError(input) {
+  const error = document.getElementById(`${input.id}-error`);
+  error.textContent = "";
+  error.hidden = true;
+  input.classList.remove("is-invalid");
+  input.removeAttribute("aria-invalid");
+}
+
+// Checker: input dianggap terisi kalau tidak kosong setelah spasi dibuang
+function isFilled(input, message) {
+  if (input.value.trim() === "") {
+    showError(input, message);
+    return false;
+  }
+  return true;
+}
+
+// Proteksi bot sisi klien: jebakan honeypot, waktu isi minimal, dan kunci sementara setelah 5x gagal.
+// Ini hanya pagar kecil (bisa dilewati lewat devtools). TODO backend: Firebase App Check / reCAPTCHA + batas percobaan Firebase Auth.
+const MAX_FAILS = 5;
+const LOCK_MS = 60_000;
+const MIN_FILL_MS = 1000;
+const LOCK_KEY = "loginLock";
+const openedAt = Date.now();
+
+// Ambil status gagal {fails, until} dari localStorage; data rusak dianggap kosong
+function readLock() {
+  try {
+    return JSON.parse(localStorage.getItem(LOCK_KEY)) ?? { fails: 0, until: 0 };
+  } catch {
+    return { fails: 0, until: 0 };
+  }
+}
+
+// Catat satu percobaan gagal; setelah MAX_FAILS kali, kunci form selama LOCK_MS
+function recordFail() {
+  const lock = readLock();
+  lock.fails++;
+  if (lock.fails >= MAX_FAILS) {
+    lock.until = Date.now() + LOCK_MS;
+    lock.fails = 0;
+  }
+  localStorage.setItem(LOCK_KEY, JSON.stringify(lock));
+}
+
+// Saat form dikirim: tolak bot dan kunci sementara, cek email dan kata sandi terisi, kalau lolos tandai login lalu ke dashboard
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  clearError(email);
+  clearError(password);
+
+  const wait = readLock().until - Date.now();
+  if (wait > 0) {
+    showError(password, `Terlalu banyak percobaan. Coba lagi ${Math.ceil(wait / 1000)} detik lagi.`);
+    return;
   }
 
-  function setFieldError(input, message) {
-    const hint = document.getElementById(input.id + "-err");
-    hint.textContent = message || "";
-    hint.hidden = !message;
-    input.setAttribute("aria-invalid", String(Boolean(message)));
-    if (message) input.setAttribute("aria-describedby", hint.id);
-    else input.removeAttribute("aria-describedby");
+  // Honeypot terisi atau form dikirim terlalu cepat = kemungkinan bot
+  if (form.website.value !== "" || Date.now() - openedAt < MIN_FILL_MS) {
+    recordFail();
+    showError(password, "Permintaan ditolak. Muat ulang halaman lalu coba lagi.");
+    return;
   }
 
-  function setLoading(loading) {
-    [email, password, toggle, submit].forEach((el) => {
-      el.disabled = loading;
-    });
-    submit.innerHTML = loading ? UI.busyLabel("Memeriksa…") : "Masuk";
+  const emailOk = isFilled(email, "Email wajib diisi.");
+  const passwordOk = isFilled(password, "Kata sandi wajib diisi.");
+  if (!emailOk || !passwordOk) {
+    recordFail();
+    return;
   }
 
-  // Tampilkan / sembunyikan kata sandi
-  toggle.addEventListener("click", () => {
-    const show = password.type === "password";
-    password.type = show ? "text" : "password";
-    toggle.setAttribute("aria-pressed", String(show));
-    toggle.setAttribute("aria-label", show ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
-    toggle.innerHTML = UI.icon(show ? "eye-off" : "eye");
-  });
+  // TODO backend: ganti dengan signInWithEmailAndPassword dari Firebase Auth
+  localStorage.removeItem(LOCK_KEY);
+  setLoggedIn();
+  location.href = "dashboard.html";
+});
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    formError.hidden = true;
-    const errors = validate();
-    setFieldError(email, errors.email);
-    setFieldError(password, errors.password);
-    if (errors.email) return email.focus();
-    if (errors.password) return password.focus();
+// Saat user mengetik di email: hilangkan error supaya tidak menempel setelah diperbaiki
+email.addEventListener("input", () => clearError(email));
 
-    setLoading(true);
-    try {
-      await Store.login(email.value, password.value);
-      location.replace("dashboard.html");
-    } catch (err) {
-      formErrorText.textContent =
-        err.message === "storage-unavailable"
-          ? "Browser ini memblokir penyimpanan data situs. Izinkan penyimpanan lalu coba lagi."
-          : "Email atau kata sandi salah. Periksa lagi lalu coba kembali.";
-      formError.hidden = false;
-      setLoading(false);
-      password.focus();
-      password.select();
-    }
-  });
-})();
+// Saat user mengetik di kata sandi: hilangkan error supaya tidak menempel setelah diperbaiki
+password.addEventListener("input", () => clearError(password));
+
+// Saat tombol mata diklik: tampilkan atau sembunyikan kata sandi dan ganti ikonnya
+toggleBtn.addEventListener("click", () => {
+  const hidden = password.type === "password";
+  password.type = hidden ? "text" : "password";
+  toggleIcon.src = `../assets/icons/${hidden ? "eye-off" : "eye"}.svg`;
+  toggleBtn.setAttribute("aria-label", hidden ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
+});

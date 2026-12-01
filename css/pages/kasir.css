@@ -1,0 +1,393 @@
+/* Halaman kasir. Mobile-first: menu di atas, pesanan di bawah; di layar >= 1024 px jadi dua kolom. */
+.kasir {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.kasir h1 {
+  font: 600 30px/40px var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+.muted {
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 22.5px;
+}
+
+.kasir-grid {
+  display: grid;
+  gap: 24px;
+  padding-top: 24px;
+}
+
+/* Daftar menu */
+.menu-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 86px;
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+/* Menu yang sudah ada di keranjang diberi garis tebal */
+.menu-item.is-in-cart {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.menu-add {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-heading);
+  font: 600 15px/20.6px var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-price {
+  display: block;
+  color: #6b4128;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.plus-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  cursor: pointer;
+}
+
+/* Tombol - qty + (dipakai di daftar menu dan di keranjang) */
+.stepper {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.stepper output {
+  width: 36px;
+  font: 600 18px/28px var(--font-body);
+  text-align: center;
+}
+
+/* Panel pesanan */
+.cart {
+  align-self: start;
+  padding: 24px;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-surface);
+}
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart h2,
+.done h2 {
+  margin: 0;
+  font: 600 24px/32px var(--font-heading);
+}
+
+.clear-btn {
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font: 600 14px/20px var(--font-body);
+  cursor: pointer;
+}
+
+.clear-btn[hidden],
+.cart-empty[hidden],
+.cart-list[hidden] {
+  display: none;
+}
+
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 16px;
+  padding: 40px 16px;
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.cart-empty__title {
+  padding: 12px 0 4px;
+  font: 600 16px/24px var(--font-body);
+}
+
+.cart-empty .muted {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Daftar item di keranjang; discroll kalau terlalu panjang */
+.cart-list {
+  max-height: 40vh;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 0;
+}
+
+.cart-item + .cart-item {
+  border-top: 1px solid var(--color-line);
+}
+
+.cart-item__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item__name {
+  font: 600 15px/20.6px var(--font-body);
+}
+
+.cart-item__sub {
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.cart-item__sub strong {
+  color: #6b4128;
+}
+
+.cart-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+}
+
+.cart-total__label {
+  color: var(--color-muted);
+  font: 600 15px/22.5px var(--font-body);
+}
+
+.cart-total__value {
+  font: 600 30px/36px var(--font-heading);
+}
+
+/* Pilihan metode bayar */
+.pay {
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.pay legend {
+  padding: 0;
+  font: 600 14px/20px var(--font-body);
+}
+
+.pay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.pay-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 64px;
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: 600 16px/24px var(--font-body);
+  cursor: pointer;
+}
+
+/* Radio asli disembunyikan tapi tetap bisa difokus dengan keyboard */
+.pay-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.pay-option:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.pay-option:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* Ikon diwarnai lewat mask supaya ikut warna teks (gelap saat tidak dipilih, krem saat dipilih) */
+.pay-icon {
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+/* Path url() dihitung dari file CSS ini, bukan dari HTML */
+.pay-icon--qris {
+  -webkit-mask-image: url(../../assets/icons/kasir-pay-qris.svg);
+  mask-image: url(../../assets/icons/kasir-pay-qris.svg);
+}
+
+.pay-icon--tunai {
+  -webkit-mask-image: url(../../assets/icons/kasir-pay-cash.svg);
+  mask-image: url(../../assets/icons/kasir-pay-cash.svg);
+}
+
+.pay-check {
+  display: none;
+}
+
+.pay-option:has(input:checked) .pay-check {
+  display: block;
+}
+
+.save-btn {
+  margin-top: 20px;
+}
+
+.save-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Dialog "Transaksi tersimpan" */
+.done {
+  width: min(448px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: var(--color-surface);
+  color: var(--color-heading);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.done::backdrop {
+  background: rgba(38, 23, 16, 0.55);
+}
+
+.done h2 {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.done-body {
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.done-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e4ebd3;
+}
+
+.done-total {
+  padding-top: 20px;
+  font: 600 36px/40px var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+.done-meta {
+  padding: 8px 0 28px;
+}
+
+.done-meta strong {
+  color: var(--color-heading);
+}
+
+.done-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin-top: 8px;
+  border-radius: var(--radius);
+  color: var(--color-primary);
+  font: 600 15px/22.5px var(--font-body);
+  text-decoration: none;
+}
+
+@media (min-width: 640px) {
+  .menu-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kasir h1 {
+    font-size: 36px;
+  }
+
+  .kasir-grid {
+    grid-template-columns: 1fr 400px;
+    gap: 40px;
+  }
+
+  /* Panel pesanan ikut turun saat daftar menu di-scroll */
+  .cart {
+    position: sticky;
+    top: 96px;
+  }
+}

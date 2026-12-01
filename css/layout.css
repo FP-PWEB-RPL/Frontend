@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /*
  * Roengpi — layout.css
  * Struktur tata letak bersama: wrapper halaman publik, header publik, footer, header owner, dan header judul halaman.
@@ -197,10 +198,23 @@
   min-height: calc(7.25rem + 1px);
 }
 
+=======
+/* Layout halaman owner: header + navigasi. Mobile-first: baris 1 = logo & Keluar, baris 2 = menu. */
+.owner-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-line);
+  background: rgba(244, 235, 218, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+>>>>>>> 69755ee61ef4825e7fd2248f5c34489802e533a4
 .owner-header__inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+<<<<<<< HEAD
   column-gap: 1.5rem;
   row-gap: 0.5rem;
   padding-block: 0.625rem;
@@ -297,12 +311,77 @@
 @media (min-width: 768px) {
   .owner-header {
     min-height: calc(4rem + 1px);
+=======
+  gap: 8px 12px;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 10px 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-heading);
+  font: 600 22px/22px var(--font-heading);
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--color-line);
+  color: #6b4128;
+  font: 600 11px/16px var(--font-body);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.owner-nav {
+  display: flex;
+  gap: 6px;
+  order: 3;
+  width: 100%;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-muted);
+  font: 600 14px/20px var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-link.is-active {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.logout {
+  margin-left: auto;
+}
+
+@media (min-width: 768px) {
+  .owner-header__inner {
+    flex-wrap: nowrap;
+    gap: 24px;
+    padding: 10px 20px;
+>>>>>>> 69755ee61ef4825e7fd2248f5c34489802e533a4
   }
 
   .owner-nav {
     order: 0;
     width: auto;
   }
+<<<<<<< HEAD
 
   .owner-tab {
     flex: none;
@@ -358,4 +437,6 @@
   margin-top: 0.25rem;
   font-size: 15px;
   color: var(--taupe);
+=======
+>>>>>>> 69755ee61ef4825e7fd2248f5c34489802e533a4
 }

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Kasir — Roengpi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages/kasir.css" />
+    <script type="module" src="../js/pages/kasir.js"></script>
+  </head>
+  <body class="is-loading">
+    <header class="owner-header">
+      <div class="owner-header__inner">
+        <a class="brand" href="dashboard.html">
+          <img src="../assets/icons/logo.svg" alt="" width="30" height="30" />
+          Roengpi
+          <span class="badge">Owner</span>
+        </a>
+
+        <nav class="owner-nav" aria-label="Navigasi owner">
+          <a class="nav-link" href="dashboard.html">
+            <img src="../assets/icons/nav-dashboard.svg" alt="" width="18" height="18" />
+            Dashboard
+          </a>
+          <a class="nav-link is-active" href="kasir.html" aria-current="page">
+            <img src="../assets/icons/nav-kasir.svg" alt="" width="18" height="18" />
+            Kasir
+          </a>
+          <a class="nav-link" href="menu-edit.html">
+            <img src="../assets/icons/nav-menu.svg" alt="" width="18" height="18" />
+            Edit Menu
+          </a>
+        </nav>
+
+        <button class="nav-link logout" id="logout-btn" type="button">
+          <img src="../assets/icons/nav-logout.svg" alt="" width="18" height="18" />
+          Keluar
+        </button>
+      </div>
+    </header>
+
+    <main class="kasir">
+      <h1>Kasir</h1>
+      <p class="muted">Ketuk menu untuk menambah ke pesanan.</p>
+
+      <div class="kasir-grid">
+        <section aria-label="Daftar menu">
+          <div class="chips" id="chips" role="group" aria-label="Kategori menu">
+            <button type="button" data-cat="semua" aria-pressed="true">Semua</button>
+            <button type="button" data-cat="kopi" aria-pressed="false">Kopi</button>
+            <button type="button" data-cat="nonkopi" aria-pressed="false">Non-Kopi</button>
+            <button type="button" data-cat="roti" aria-pressed="false">Roti &amp; Kue</button>
+          </div>
+          <ul class="menu-list" id="menu-list"></ul>
+        </section>
+
+        <aside class="cart" aria-labelledby="cart-title">
+          <div class="cart-head">
+            <h2 id="cart-title">Pesanan</h2>
+            <button class="clear-btn" id="clear-btn" type="button" hidden>Kosongkan</button>
+          </div>
+
+          <div class="cart-empty" id="cart-empty">
+            <img src="../assets/icons/kasir-cart-empty.svg" alt="" width="28" height="28" />
+            <p class="cart-empty__title">Keranjang kosong</p>
+            <p class="muted">Ketuk menu di sebelah kiri untuk menambah pesanan.</p>
+          </div>
+          <ul class="cart-list" id="cart-list" hidden></ul>
+
+          <div class="cart-total">
+            <span class="cart-total__label">Total</span>
+            <span class="cart-total__value" id="cart-total">Rp 0</span>
+          </div>
+
+          <fieldset class="pay">
+            <legend>Metode bayar</legend>
+            <div class="pay-grid">
+              <label class="pay-option">
+                <input type="radio" name="metode" value="qris" />
+                <span class="pay-icon pay-icon--qris"></span>
+                QRIS
+                <img class="pay-check" src="../assets/icons/kasir-pay-check.svg" alt="" width="20" height="20" />
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="metode" value="tunai" />
+                <span class="pay-icon pay-icon--tunai"></span>
+                Tunai
+                <img class="pay-check" src="../assets/icons/kasir-pay-check.svg" alt="" width="20" height="20" />
+              </label>
+            </div>
+            <p class="field-error" id="kasir-error" role="alert" hidden></p>
+          </fieldset>
+
+          <button class="btn save-btn" id="save-btn" type="button" disabled>Simpan Transaksi</button>
+        </aside>
+      </div>
+    </main>
+
+    <dialog class="done" id="done" aria-labelledby="done-title">
+      <h2 id="done-title">Transaksi tersimpan</h2>
+      <div class="done-body">
+        <span class="done-icon"><img src="../assets/icons/kasir-success.svg" alt="" width="32" height="32" /></span>
+        <p class="done-total" id="done-total"></p>
+        <p class="muted done-meta" id="done-meta"></p>
+        <form method="dialog">
+          <button class="btn" type="submit">Pesanan baru</button>
+        </form>
+        <a class="done-link" href="dashboard.html">Lihat di Dashboard</a>
+      </div>
+    </dialog>
+  </body>
+</html>

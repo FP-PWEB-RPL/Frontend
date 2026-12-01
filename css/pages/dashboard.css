@@ -1,0 +1,364 @@
+/* Halaman dashboard. Mobile-first: satu kolom, jadi 5 kolom di layar >= 1024 px. */
+.dash {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.dash-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.muted {
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.dash h1 {
+  padding-top: 4px;
+  font: 600 30px/40px var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+/* Tombol pilih periode (Hari ini / Mingguan / Bulanan) */
+.period {
+  display: flex;
+  align-self: flex-start;
+  padding: 4px;
+  border-radius: var(--radius);
+  background: rgba(230, 214, 187, 0.7);
+}
+
+.period button {
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-muted);
+  font: 600 14px/20px var(--font-body);
+  cursor: pointer;
+}
+
+.period button[aria-pressed="true"] {
+  background: var(--color-surface);
+  color: var(--color-heading);
+  box-shadow: 0 1px 2px -1px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dash-grid {
+  display: grid;
+  gap: 20px;
+  padding-top: 24px;
+}
+
+.card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-surface);
+}
+
+.card h2 {
+  font: 600 20px/28px var(--font-heading);
+}
+
+.card--dark {
+  border-color: var(--color-heading);
+  background: var(--color-heading);
+  color: var(--color-bg);
+}
+
+.card--dark .label {
+  color: var(--color-border);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.total-value {
+  padding-top: 12px;
+  font: 600 40px/60px var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+.total-count {
+  padding-top: 16px;
+  color: var(--color-border);
+  font-size: 15px;
+}
+
+/* Bar perbandingan QRIS vs Tunai */
+.split-bar {
+  display: flex;
+  height: 12px;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+.split-bar .seg-qris {
+  background: var(--color-primary);
+}
+
+.split-bar .seg-tunai {
+  background: var(--color-border);
+}
+
+.split-stats {
+  display: grid;
+  gap: 16px;
+  padding-top: 20px;
+}
+
+.split-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot--qris {
+  background: var(--color-primary);
+}
+
+.dot--tunai {
+  background: var(--color-border);
+}
+
+.split-amount {
+  padding-top: 8px;
+  font: 600 24px/32px var(--font-heading);
+}
+
+/* Tiga grafik garis */
+.charts {
+  display: grid;
+  gap: 20px;
+}
+
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.chart-sum {
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chart {
+  padding-top: 12px;
+}
+
+.chart--total {
+  color: var(--color-accent);
+}
+
+.chart--qris {
+  color: var(--color-primary);
+}
+
+.chart--tunai {
+  color: #a87f1e; /* emas tua: lebih terlihat di latar krem daripada warna border (#c9ad88) */
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart .grid {
+  stroke: var(--color-line);
+}
+
+.chart .tick {
+  fill: var(--color-muted);
+  font: 11px var(--font-body);
+}
+
+.chart .line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart circle {
+  fill: var(--color-surface);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.chart-empty {
+  padding: 24px 0;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* Daftar transaksi terbaru */
+.tx-list {
+  margin: 0;
+  padding: 12px 0 0;
+  list-style: none;
+}
+
+.tx {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tx:last-child {
+  border-bottom: 0;
+}
+
+.tx-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.tx-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.tx-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.tx-price {
+  flex: none;
+  font-weight: 600;
+}
+
+.tx-empty {
+  padding: 24px 0;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* Dua kartu pintasan (Buka Kasir, Edit Menu) */
+.shortcuts {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.shortcut {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.shortcut:hover {
+  border-color: var(--color-border);
+}
+
+.shortcut-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+}
+
+.shortcut-text {
+  flex: 1;
+}
+
+.shortcut-title {
+  font: 600 18px/28px var(--font-heading);
+}
+
+@media (min-width: 768px) {
+  .dash {
+    padding: 40px 20px 64px;
+  }
+
+  .dash-top {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .dash h1 {
+    font-size: 36px;
+  }
+
+  .card {
+    padding: 32px;
+  }
+
+  .total-value {
+    font-size: 60px;
+  }
+
+  .split-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dash-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .total {
+    grid-column: span 2;
+  }
+
+  .split {
+    grid-column: span 3;
+  }
+
+  .charts {
+    grid-column: span 5;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .recent {
+    grid-column: span 3;
+  }
+
+  .shortcuts {
+    grid-column: span 2;
+  }
+}
