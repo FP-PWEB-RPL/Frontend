@@ -1,7 +1,14 @@
-<<<<<<< HEAD
 /*
- * Roengpi — base.css
- * Token desain (warna, font, bayangan, transisi), reset browser, dan elemen HTML dasar.
+ * Roengpi — gaya tampilan (CSS murni, tanpa framework)
+ *
+ * 1. Token: warna, font, bayangan
+ * 2. Dasar: reset & elemen HTML
+ * 3. Komponen: tombol, chip, form, kartu, modal, toast, dll.
+ * 4. Layout: header publik, footer, header owner
+ * 5. Halaman: Beranda, Menu, Login, Dashboard, Kasir, Edit Menu, 404
+ *
+ * Breakpoint: 640px (HP besar), 768px (tablet), 1024px (laptop).
+ * Efek hover hanya aktif di perangkat yang punya mouse/trackpad.
  */
 
 /* ========== 1. Token ========== */
@@ -45,33 +52,28 @@
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --colors:
     color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease);
+
+  /* Alias token untuk halaman admin (Dashboard, Kasir, Edit Menu, Login) */
+  --color-bg: var(--cream);
+  --color-surface: var(--paper);
+  --color-primary: var(--bean);
+  --color-heading: var(--espresso);
+  --color-muted: var(--taupe);
+  --color-border: var(--latte);
+  --color-error: var(--danger);
+  --color-line: var(--sand);
+  --color-accent: var(--caramel);
+  --radius: 12px;
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-display);
 }
 
 /* ========== 2. Dasar ========== */
 
-=======
-/* Reset, variabel warna/font, tipografi dasar. Token diambil dari desain Figma login. */
-:root {
-  --color-bg: #f4ebda;
-  --color-surface: #fcf8f0;
-  --color-primary: #3b2417;
-  --color-heading: #261710;
-  --color-muted: #6f5a48;
-  --color-border: #c9ad88;
-  --color-error: #a23a29;
-  --color-line: #e6d6bb;
-  --color-accent: #9a5b30;
-  --radius: 12px;
-  --font-body: "Hanken Grotesk", system-ui, sans-serif;
-  --font-heading: "Fraunces", Georgia, serif;
-}
-
->>>>>>> 69755ee61ef4825e7fd2248f5c34489802e533a4
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-<<<<<<< HEAD
   margin: 0;
   padding: 0;
   border: 0 solid;
@@ -109,27 +111,10 @@ ul {
 img,
 svg {
   display: block;
-=======
-}
-
-body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-heading);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-/* Halaman admin disembunyikan sampai auth-guard memastikan user sudah login */
-.is-loading {
-  visibility: hidden;
->>>>>>> 69755ee61ef4825e7fd2248f5c34489802e533a4
 }
 
 img {
   max-width: 100%;
-<<<<<<< HEAD
   height: auto;
 }
 
@@ -184,6 +169,11 @@ fieldset {
   display: none !important;
 }
 
+/* Halaman admin disembunyikan sampai auth-guard memastikan user sudah login */
+.is-loading {
+  visibility: hidden;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -202,19 +192,3 @@ fieldset {
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
-=======
-  display: block;
-}
-
-h1,
-p {
-  margin: 0;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
->>>>>>> 69755ee61ef4825e7fd2248f5c34489802e533a4

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kontak · Roengpi</title>
+    <meta
+      name="description"
+      content="Alamat, jam buka, WhatsApp, dan lokasi peta kedai kopi &amp; roti Roengpi."
+    />
+    <meta name="theme-color" content="#f4ebda" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233b2417'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='9.5' transform='rotate(32 16 16)' fill='%23f4ebda'/%3E%3Cpath d='M12.2 22.2c4.8-4.4 2.4-6.6 7.4-12.2' stroke='%233b2417' stroke-width='1.9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Hanken+Grotesk:wght@400..700&display=swap"
+    />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages/index.css" />
+    <script type="module" src="./js/pages/kontak.js"></script>
+  </head>
+  <body class="public-page" data-page="kontak">
+    <header class="site-header" data-layout="public-header"></header>
+
+    <main>
+      <section class="container location">
+        <div class="location__card">
+          <div class="location__info">
+            <p class="eyebrow">Kontak &amp; Lokasi</p>
+            <h1 class="section-title location__title">Mampir ke Roengpi</h1>
+            <dl class="info-list">
+              <div>
+                <dt class="sr-only">Alamat</dt>
+                <dd class="info-list__address">
+                  <svg data-icon="map-pin"></svg>
+                  <span data-shop="address"></span>
+                </dd>
+              </div>
+              <div>
+                <dt class="sr-only">Jam buka</dt>
+                <dd>
+                  <svg data-icon="clock"></svg>
+                  <span data-shop="hours"></span>
+                </dd>
+              </div>
+              <div>
+                <dt class="sr-only">WhatsApp</dt>
+                <dd>
+                  <svg data-icon="message-circle"></svg>
+                  <span data-shop="whatsappDisplay"></span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div class="location__actions">
+            <a class="btn btn-primary btn-lg btn-block" data-maps target="_blank" rel="noreferrer">
+              <svg data-icon="map-pin"></svg>
+              Buka di peta
+            </a>
+            <a class="btn btn-secondary btn-lg btn-block" data-whatsapp target="_blank" rel="noreferrer">
+              <svg data-icon="message-circle"></svg>
+              Chat WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-layout="footer"></footer>
+  </body>
+</html>

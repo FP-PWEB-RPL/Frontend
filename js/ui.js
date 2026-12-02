@@ -1,10 +1,10 @@
 /*
  * Tampilan bersama semua halaman Roengpi: format rupiah & tanggal, ikon,
- * header/footer/navigasi owner, kartu menu, modal, dan toast.
+ * header/navigasi owner, kartu menu, modal, dan toast.
+ * Header & footer halaman publik ada di js/public-layout.js.
  *
  * Saat dimuat, file ini otomatis:
- * - mengisi <header data-layout="public-header">, <header data-layout="owner-header">,
- *   dan <footer data-layout="footer"> (navigasi & tombol Keluar sama di semua halaman)
+ * - mengisi <header data-layout="owner-header"> (navigasi & tombol Keluar)
  * - mengisi teks [data-shop="..."] dan [data-demo="..."] dari js/config.js
  * - memasang link [data-whatsapp] dan [data-maps]
  * - mengganti <svg data-icon="nama"> dengan ikon
@@ -124,11 +124,6 @@ const UI = (function () {
     </span>`;
   }
 
-  const PUBLIC_NAV = [
-    { page: "beranda", href: "index.html", label: "Beranda" },
-    { page: "menu", href: "menu.html", label: "Menu" },
-  ];
-
   const OWNER_NAV = [
     { page: "dashboard", href: "dashboard.html", label: "Dashboard", icon: "layout-dashboard" },
     { page: "kasir", href: "kasir.html", label: "Kasir", icon: "calculator" },
@@ -137,16 +132,6 @@ const UI = (function () {
 
   // Halaman aktif diambil dari <body data-page="...">.
   const ariaCurrent = (page) => (page === document.body.dataset.page ? ' aria-current="page"' : "");
-
-  function publicHeader() {
-    const links = PUBLIC_NAV.map(
-      (link) => `<a href="${link.href}"${ariaCurrent(link.page)}>${link.label}</a>`,
-    ).join("");
-    return `<div class="container site-header__inner">
-      <a href="index.html" aria-label="${esc(SHOP.name)}, ke Beranda">${logo()}</a>
-      <nav class="site-nav" aria-label="Navigasi utama">${links}</nav>
-    </div>`;
-  }
 
   function ownerHeader() {
     const tabs = OWNER_NAV.map(
@@ -159,37 +144,6 @@ const UI = (function () {
       </a>
       <nav class="owner-nav" aria-label="Navigasi owner">${tabs}</nav>
       <button type="button" class="logout-btn" data-logout>${icon("log-out", "i-18")}Keluar</button>
-    </div>`;
-  }
-
-  function footer() {
-    return `<div class="container footer__grid">
-      <div class="footer__brand">
-        ${logo("light")}
-        <p class="footer__tagline">${esc(SHOP.tagline)}</p>
-      </div>
-      <div class="footer__visit">
-        <h2 class="footer__heading">Kunjungi</h2>
-        <p class="footer__address">${esc(SHOP.address)}</p>
-        <p class="footer__hours">${esc(SHOP.hours)}</p>
-      </div>
-      <div class="footer__contact">
-        <h2 class="footer__heading">Hubungi</h2>
-        <ul class="footer__links">
-          <li>
-            <a href="${esc(whatsappUrl())}" target="_blank" rel="noreferrer">${icon("message-circle", "i-4")}WhatsApp</a>
-          </li>
-          <li>
-            <a href="${esc(SHOP.mapsUrl)}" target="_blank" rel="noreferrer">${icon("map-pin", "i-4")}Lihat di peta</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <div class="container footer__bottom-inner">
-        <p>© ${new Date().getFullYear()} ${esc(SHOP.name)}</p>
-        <a class="footer__login" href="login.html">Login Owner</a>
-      </div>
     </div>`;
   }
 
@@ -356,7 +310,7 @@ const UI = (function () {
   /* ---------- isi otomatis saat halaman dimuat ---------- */
 
   function init() {
-    const layouts = { "public-header": publicHeader, "owner-header": ownerHeader, footer };
+    const layouts = { "owner-header": ownerHeader };
     document.querySelectorAll("[data-layout]").forEach((el) => {
       const build = layouts[el.dataset.layout];
       if (build) el.innerHTML = build();
@@ -397,6 +351,8 @@ const UI = (function () {
     todayLong,
     esc,
     icon,
+    logo,
+    ariaCurrent,
     renderIcons,
     chips,
     emptyState,

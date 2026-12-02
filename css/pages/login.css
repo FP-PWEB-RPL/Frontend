@@ -1,135 +1,179 @@
-/* Halaman login. Mobile-first: panel gambar hanya muncul di layar lebar. */
+/* --- Login --- */
 .login {
+  display: grid;
   min-height: 100vh;
   min-height: 100dvh;
 }
 
-.login-aside {
+.login-aside,
+.login__aside {
+  position: relative;
   display: none;
+  background: var(--bean);
 }
 
-.login-main {
+.login-aside img,
+.login__aside img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.login-aside::after,
+.login__shade {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(38 23 16 / 0.4);
+}
+
+.login-aside p,
+.login__quote {
+  position: absolute;
+  z-index: 1;
+  bottom: 2.5rem;
+  left: 2.5rem;
+  max-width: 20rem;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--cream);
+}
+
+.login-main,
+.login__main {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 24px 16px;
+  padding: 1.5rem 1.25rem;
 }
 
 .back-link {
-  align-self: flex-start;
   display: inline-flex;
+  width: fit-content;
+  height: 2.75rem;
   align-items: center;
-  gap: 8px;
-  color: var(--color-muted);
+  gap: 0.5rem;
+  margin-left: -0.5rem;
+  padding-inline: 0.5rem;
+  border-radius: 0.75rem;
   font-size: 15px;
   font-weight: 600;
-  text-decoration: none;
+  color: var(--taupe);
+  transition: var(--colors);
 }
 
-.login-box {
+@media (hover: hover) {
+  .back-link:hover {
+    color: var(--espresso);
+  }
+}
+
+.login-box,
+.login__box {
+  display: flex;
   width: 100%;
-  max-width: 384px;
-  margin: auto;
-  padding: 40px 0;
+  max-width: 24rem;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  margin-inline: auto;
+  padding-block: 2.5rem;
 }
 
 .logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font: 600 22px/22px var(--font-heading);
+  gap: 0.625rem;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
   letter-spacing: -0.025em;
+  color: var(--espresso);
 }
 
-.login-box h1 {
-  padding-top: 32px;
-  font: 600 36px/40px var(--font-heading);
+.login-box h1,
+.login__title {
+  margin-top: 2rem;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
   letter-spacing: -0.025em;
+  color: var(--espresso);
 }
 
-.login-lead {
-  padding-top: 12px;
-  color: var(--color-muted);
+.login-lead,
+.login__lead {
+  margin-top: 0.75rem;
   font-size: 15px;
-  line-height: 24px;
+  line-height: 1.625;
+  color: var(--taupe);
 }
 
-#login-form {
-  padding-top: 32px;
+#login-form,
+.login__form {
+  margin-top: 2rem;
 }
 
 .field + .field {
-  margin-top: 20px;
+  margin-top: 1.25rem;
 }
 
-.password-wrap {
+.password-wrap,
+.password-field {
   position: relative;
 }
 
-.password-wrap input {
-  padding-right: 56px;
+.password-wrap input,
+.password-field .input {
+  padding-right: 3.5rem;
 }
 
-.toggle-password {
+.toggle-password,
+.password-toggle {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 40px;
-  height: 40px;
+  top: 0.25rem;
+  right: 0.25rem;
   display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
   place-items: center;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  cursor: pointer;
+  border-radius: 0.5rem;
+  color: var(--taupe);
+  transition: var(--colors);
+}
+
+@media (hover: hover) {
+  .toggle-password:hover,
+  .password-toggle:hover {
+    background: var(--sand-60);
+  }
 }
 
 #login-form .btn {
-  margin-top: 20px;
+  width: 100%;
+  height: 3.5rem;
+  margin-top: 1.25rem;
 }
 
 @media (min-width: 1024px) {
   .login {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .login-aside {
+  .login-aside,
+  .login__aside {
     display: block;
-    position: relative;
-    background: var(--color-primary);
   }
 
-  /* Foto dibuat 80% buram di atas warna cokelat, lalu overlay gelap supaya teks terbaca */
-  /* Absolut supaya tinggi foto tidak ikut menentukan tinggi halaman (foto asli 1000x1500) */
-  .login-aside img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.8;
-  }
-
-  .login-aside::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(38, 23, 16, 0.4);
-  }
-
-  .login-aside p {
-    position: absolute;
-    z-index: 1;
-    left: 40px;
-    bottom: 40px;
-    width: 320px;
-    color: var(--color-bg);
-    font: 500 30px/1.25 var(--font-heading);
-  }
-
-  .login-main {
-    padding: 24px 56px;
+  .login-main,
+  .login__main {
+    padding-inline: 3.5rem;
   }
 }
