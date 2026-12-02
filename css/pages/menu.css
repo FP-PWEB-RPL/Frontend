@@ -1,0 +1,44 @@
+/* --- Menu --- */
+.menu-page {
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+}
+
+.menu-page__title {
+  margin-top: 0.75rem;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--espresso);
+}
+
+.menu-page__lead {
+  max-width: 32rem;
+  margin-top: 1rem;
+  font-size: 17px;
+  line-height: 1.625;
+  color: var(--taupe);
+}
+
+.menu-page__filters {
+  margin-top: 1.75rem;
+}
+
+.menu-page__results {
+  margin-top: 1.5rem;
+}
+
+.menu-page__results > .empty {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .menu-page {
+    padding-top: 3.5rem;
+  }
+
+  .menu-page__title {
+    font-size: 3.75rem;
+  }
+}

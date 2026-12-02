@@ -12,7 +12,7 @@ export const SHOP = {
   whatsappNumber: "6281234567890",
   whatsappDisplay: "0812-3456-7890",
   whatsappMessage: "Halo Roengpi, saya mau tanya menu hari ini.",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Roengpi",
+  mapsUrl: "https://maps.app.goo.gl/cWGAdGTTunDr3oUF6",
 };
 
 // Gabungan hari & jam buka, mis. "Setiap hari, 07.00 – 21.00"
