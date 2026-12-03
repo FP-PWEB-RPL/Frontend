@@ -1,28 +1,28 @@
-// Guard sementara (belum ada backend): status login disimpan di sessionStorage.
-// TODO backend: ganti isi tiga fungsi ini dengan Firebase Auth (onAuthStateChanged, signOut).
-const KEY = "loggedIn";
+// Guard halaman admin: status login diambil dari Firebase Auth.
+import { auth } from "./firebase-config.js";
+import { watchAuth, logoutOwner } from "./auth.js";
 
-// Dipanggil login.js setelah form lolos: tandai user sudah login
-export function setLoggedIn() {
-  sessionStorage.setItem(KEY, "1");
-}
+// Tidak dipakai lagi (status login sekarang dari Firebase). Dibiarkan supaya import lama tidak error.
+export function setLoggedIn() {}
 
-// Dipanggil login.js untuk tahu apakah user sudah login (lalu langsung ke dashboard)
+// Dipakai login.js versi lama. Catatan: bernilai false sampai Firebase selesai memuat sesi.
 export function isLoggedIn() {
-  return sessionStorage.getItem(KEY) === "1";
+  return auth.currentUser !== null;
 }
 
 // Dipanggil paling awal di setiap halaman admin: belum login -> ke login, sudah -> tampilkan halaman
 export function requireLogin() {
-  if (!isLoggedIn()) {
-    location.replace("login.html");
-    return;
-  }
-  document.body.classList.remove("is-loading");
+  watchAuth((user) => {
+    if (!user) {
+      location.replace("login.html");
+      return;
+    }
+    document.body.classList.remove("is-loading");
+  });
 }
 
-// Dipanggil tombol Keluar: hapus tanda login lalu ke halaman login
-export function logout() {
-  sessionStorage.removeItem(KEY);
+// Dipanggil tombol Keluar: putuskan sesi Firebase lalu ke halaman login
+export async function logout() {
+  await logoutOwner();
   location.replace("login.html");
 }

@@ -1,8 +1,14 @@
-// Halaman login (sementara tanpa backend): cek form terisi, lalu pindah ke dashboard.
-import { isLoggedIn, setLoggedIn } from "../auth-guard.js";
+// Halaman login owner: validasi form, lalu login lewat Firebase Auth.
+import { loginOwner, watchAuth, pesanError } from "../auth.js"; // DIUBAH: import dari Firebase
+import { setLoggedIn } from "../auth-guard.js"; // sementara, sampai auth-guard dimigrasi
 
-// Kalau sudah login, tidak perlu mengisi form lagi: langsung ke dashboard
-if (isLoggedIn()) location.replace("dashboard.html");
+// DIUBAH: kalau sesi Firebase masih aktif, langsung ke dashboard
+watchAuth((user) => {
+  if (user) {
+    setLoggedIn();
+    location.replace("dashboard.html");
+  }
+});
 
 const form = document.getElementById("login-form");
 const email = document.getElementById("email");
@@ -38,7 +44,7 @@ function isFilled(input, message) {
 }
 
 // Proteksi bot sisi klien: jebakan honeypot, waktu isi minimal, dan kunci sementara setelah 5x gagal.
-// Ini hanya pagar kecil (bisa dilewati lewat devtools). TODO backend: Firebase App Check / reCAPTCHA + batas percobaan Firebase Auth.
+// Ini hanya pagar kecil (bisa dilewati lewat devtools). Pengaman sebenarnya ada di Firebase Auth.
 const MAX_FAILS = 5;
 const LOCK_MS = 60_000;
 const MIN_FILL_MS = 1000;
@@ -65,8 +71,8 @@ function recordFail() {
   localStorage.setItem(LOCK_KEY, JSON.stringify(lock));
 }
 
-// Saat form dikirim: tolak bot dan kunci sementara, cek email dan kata sandi terisi, kalau lolos tandai login lalu ke dashboard
-form.addEventListener("submit", (event) => {
+// DIUBAH: handler jadi async karena menunggu Firebase
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   clearError(email);
   clearError(password);
@@ -91,10 +97,16 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  // TODO backend: ganti dengan signInWithEmailAndPassword dari Firebase Auth
-  localStorage.removeItem(LOCK_KEY);
-  setLoggedIn();
-  location.href = "dashboard.html";
+  // DIUBAH: login sungguhan lewat Firebase, bukan langsung lolos
+  try {
+    await loginOwner(email.value.trim(), password.value);
+    localStorage.removeItem(LOCK_KEY);
+    setLoggedIn(); // sementara, supaya dashboard lama tetap jalan
+    location.href = "dashboard.html";
+  } catch (err) {
+    recordFail();
+    showError(password, pesanError(err.code));
+  }
 });
 
 // Saat user mengetik di email: hilangkan error supaya tidak menempel setelah diperbaiki
