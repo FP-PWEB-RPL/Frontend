@@ -3,7 +3,7 @@ import { whatsappUrl } from "../config.js";
 import { renderPublicLayout } from "../public-layout.js";
 import { iconSvg } from "../utils/icons.js";
 import { formatRupiah } from "../utils/format.js";
-import { getMenus } from "../data/menu-store.js";
+import { getMenus } from "../services/menu-service.js";
 
 const CATEGORIES = ["kopi", "nonkopi", "roti"];
 const CATEGORY_LABEL = { kopi: "Kopi", nonkopi: "Non-Kopi", roti: "Roti & Kue" };
@@ -19,6 +19,7 @@ const filters = document.getElementById("menu-filters");
 const results = document.getElementById("menu-results");
 let category = "semua";
 let loading = true;
+let allMenus = []; // diisi dari Firestore di bagian paling bawah
 
 function skeletonCards(count) {
   const bar = '<div class="skeleton__bar"></div>';
@@ -57,7 +58,7 @@ function renderFilters(cats, active) {
 }
 
 function render() {
-  const items = demo === "empty" ? [] : getMenus();
+  const items = demo === "empty" ? [] : allMenus;
   const cats = CATEGORIES.filter((c) => items.some((m) => m.category === c));
   const active = category === "semua" || cats.includes(category) ? category : "semua";
   const shown = active === "semua" ? items : items.filter((m) => m.category === active);
@@ -96,8 +97,10 @@ filters.addEventListener("click", (event) => {
 });
 
 render();
-setTimeout(() => {
-  loading = false;
-  render();
-}, 400);
-window.addEventListener("storage", render);
+try {
+  allMenus = await getMenus();
+} catch (err) {
+  console.error(err);
+}
+loading = false;
+render();
