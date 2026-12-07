@@ -1,7 +1,7 @@
 // Kasir owner: pilih menu, atur jumlah, pilih metode bayar, simpan transaksi.
 // Sementara memakai menu dummy dan transaksi belum dikirim ke mana-mana.
 import { requireLogin, logout } from "../auth-guard.js";
-import { getMenus } from "../data/menu-store.js";
+import { getMenus } from "../services/menu-service.js";
 import { formatRupiah } from "../utils/format.js";
 
 // Belum login -> dilempar ke halaman login, sudah -> halaman ditampilkan
@@ -9,7 +9,7 @@ requireLogin();
 
 const METHOD_LABEL = { qris: "QRIS", tunai: "Tunai" };
 
-const MENUS = getMenus();
+let MENUS = []; // diisi dari Firestore di bagian paling bawah
 const cart = {}; // menuId -> jumlah
 let category = "semua";
 
@@ -130,4 +130,13 @@ $("save-btn").addEventListener("click", () => {
 });
 
 $("logout-btn").addEventListener("click", logout);
+
+try {
+  MENUS = await getMenus();
+} catch (err) {
+  console.error(err);
+}
 render();
+if (MENUS.length === 0) {
+  $("menu-list").innerHTML = '<li class="menu-item">Belum ada menu. Tambahkan lewat Edit Menu.</li>';
+}
