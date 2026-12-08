@@ -3,6 +3,7 @@
 import { requireLogin, logout } from "../auth-guard.js";
 import { getMenus } from "../data/menu-store.js";
 import { formatRupiah } from "../utils/format.js";
+import { saveTransaction } from "../services/transaction-service.js";
 
 // Belum login -> dilempar ke halaman login, sudah -> halaman ditampilkan
 requireLogin();
@@ -114,7 +115,8 @@ $("clear-btn").addEventListener("click", resetOrder);
 document.querySelectorAll('input[name="metode"]').forEach((r) => r.addEventListener("change", () => ($("kasir-error").hidden = true)));
 
 // Simpan: cek keranjang dan metode bayar, lalu tampilkan dialog dan kosongkan pesanan
-$("save-btn").addEventListener("click", () => {
+// Simpan: cek keranjang dan metode bayar, kirim ke Firestore, lalu tampilkan dialog dan kosongkan pesanan
+$("save-btn").addEventListener("click", async () => {
   const method = document.querySelector('input[name="metode"]:checked');
   if (!cartCount()) return;
   if (!method) {
@@ -122,12 +124,28 @@ $("save-btn").addEventListener("click", () => {
     $("kasir-error").hidden = false;
     return;
   }
-  // TODO backend: simpan transaksi (nama & harga menu disalin ke tiap item) lewat transaction-service
-  $("done-total").textContent = formatRupiah(cartTotal());
-  $("done-meta").innerHTML = `${cartCount()} item · dibayar <strong>${METHOD_LABEL[method.value]}</strong>`;
+
+  // Ambil ringkasan sekarang, karena keranjang dikosongkan setelah tersimpan
+  const items = cartRows().map(({ menu, qty }) => ({ menuId: menu.menuId, name: menu.name, price: menu.price, qty }));
+  const total = cartTotal();
+  const count = cartCount();
+
+  $("save-btn").disabled = true; // cegah klik ganda selagi menyimpan
+  try {
+    await saveTransaction({ items, method: method.value });
+  } catch (err) {
+    console.error(err);
+    $("kasir-error").textContent = "Gagal menyimpan transaksi. Periksa koneksi dan login, lalu coba lagi.";
+    $("kasir-error").hidden = false;
+    $("save-btn").disabled = false;
+    return;
+  }
+
+  $("done-total").textContent = formatRupiah(total);
+  $("done-meta").innerHTML = `${count} item · dibayar <strong>${METHOD_LABEL[method.value]}</strong>`;
   $("done").showModal();
   resetOrder();
-});
+})
 
 $("logout-btn").addEventListener("click", logout);
 render();
