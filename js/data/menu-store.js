@@ -1,9 +1,8 @@
 // Daftar menu sementara (belum ada backend): disimpan di localStorage, awalnya dari MENUS dummy.
 // Dipakai Edit Menu (ubah), Kasir, dan Beranda (baca).
 // TODO backend: ganti isi dua fungsi ini dengan js/services/menu-service.js (Firestore).
-import { MENUS } from "./dummy-transactions.js";
-
-const KEY = "menus";
+import { getMenus } from "../services/menu-service.js";
+let MENUS = [];
 
 export function getMenus() {
   try {
