@@ -145,7 +145,7 @@ $("save-btn").addEventListener("click", async () => {
   $("done-meta").innerHTML = `${count} item · dibayar <strong>${METHOD_LABEL[method.value]}</strong>`;
   $("done").showModal();
   resetOrder();
-})
+});
 
 $("logout-btn").addEventListener("click", logout);
 render();
