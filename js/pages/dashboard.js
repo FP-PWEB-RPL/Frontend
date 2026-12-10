@@ -1,11 +1,8 @@
 // Dashboard owner: ringkasan, 3 grafik garis (Pemasukan, QRIS, Tunai), dan transaksi terbaru.
-// Sementara memakai data dummy; semua hitungan dilakukan di browser.
+// Data diambil dari Firestore lewat transaction-service; semua hitungan dilakukan di browser.
 import { requireLogin, logout } from "../auth-guard.js";
-import { getTransactions } from "../data/dummy-transactions.js";
+import { getTransactions } from "../services/transaction-service.js";
 import { formatRupiah, formatJam } from "../utils/format.js";
-
-// Belum login -> dilempar ke halaman login, sudah -> halaman ditampilkan
-requireLogin();
 
 const PERIODS = {
   hari: { label: "Hari ini", days: 1 },
@@ -18,7 +15,7 @@ const OPEN_HOUR = 10;
 const CLOSE_HOUR = 22;
 const METHOD_LABEL = { qris: "QRIS", tunai: "Tunai" };
 
-const allTx = getTransactions(); // TODO backend: ganti dengan data dari transaction-service
+let allTx = [];
 let period = "hari";
 
 const $ = (id) => document.getElementById(id);
@@ -188,4 +185,18 @@ $("logout-btn").addEventListener("click", logout);
 window.addEventListener("resize", renderCharts);
 
 $("today").textContent = new Intl.DateTimeFormat("id-ID", { dateStyle: "full" }).format(new Date());
-render();
+
+// Belum login -> dilempar ke halaman login, sudah -> tarik data transaksi Firestore dan tampilkan
+async function init() {
+  await requireLogin();
+  render();
+  try {
+    allTx = await getTransactions();
+    render();
+  } catch (err) {
+    console.error("Gagal memuat transaksi dari Firestore:", err);
+    $("tx-list").innerHTML = `<li class="tx-empty">Gagal memuat data transaksi.</li>`;
+  }
+}
+
+init();
