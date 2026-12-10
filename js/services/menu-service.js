@@ -1,53 +1,29 @@
-// Menu di Firestore (collection "menus"): semua orang bisa baca, hanya owner yang bisa tambah/ubah/hapus.
+// Menu di Firestore (collection "menus"): dibaca publik, ditulis owner (lihat firestore.rules).
 import { db } from "../firebase-config.js";
 import {
-  collection,
-  getDocs,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc,
-  query,
-  orderBy,
+  collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const menus = collection(db, "menus");
 
-// Ambil semua menu dari Firestore, urut abjad nama menu.
+// Baca semua menu: [{ menuId, name, price, category }]
 export async function getMenus() {
-  const snapshot = await getDocs(query(menus, orderBy("name", "asc")));
-  return snapshot.docs.map((d) => {
-    const data = d.data();
-    return {
-      menuId: data.menuId || d.id,
-      docId: d.id,
-      name: data.name || "",
-      price: Number(data.price) || 0,
-      category: data.category || "kopi",
-    };
-  });
+  const snap = await getDocs(menus);
+  return snap.docs.map((d) => ({ menuId: d.id, ...d.data() }));
 }
 
-// Tambah menu baru ke Firestore.
+// Tambah menu baru, kembalikan id dokumennya
 export async function addMenu({ name, price, category }) {
-  const ref = await addDoc(menus, {
-    name,
-    price: Number(price),
-    category,
-  });
+  const ref = await addDoc(menus, { name, price, category, createdAt: serverTimestamp() });
   return ref.id;
 }
 
-// Ubah data menu berdasarkan document ID.
-export async function updateMenu(id, { name, price, category }) {
-  await updateDoc(doc(db, "menus", id), {
-    name,
-    price: Number(price),
-    category,
-  });
+// Ubah menu yang sudah ada
+export async function updateMenu(menuId, { name, price, category }) {
+  await updateDoc(doc(db, "menus", menuId), { name, price, category });
 }
 
-// Hapus menu berdasarkan document ID.
-export async function deleteMenu(id) {
-  await deleteDoc(doc(db, "menus", id));
+// Hapus menu
+export async function deleteMenu(menuId) {
+  await deleteDoc(doc(db, "menus", menuId));
 }

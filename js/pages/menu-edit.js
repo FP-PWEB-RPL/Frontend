@@ -1,6 +1,6 @@
-// Edit Menu owner: tambah, ubah, dan hapus menu. Daftar disimpan lewat menu-store.js (sementara localStorage).
+// Edit Menu owner: tambah, ubah, dan hapus menu. Daftar disimpan di Firestore lewat menu-service.js.
 import { requireLogin, logout } from "../auth-guard.js";
-import { getMenus, saveMenus } from "../data/menu-store.js";
+import { getMenus, addMenu, updateMenu, deleteMenu } from "../services/menu-service.js"; // DIUBAH
 import { formatRupiah } from "../utils/format.js";
 
 // Belum login -> dilempar ke halaman login, sudah -> halaman ditampilkan
@@ -8,7 +8,7 @@ requireLogin();
 
 const CATEGORY_LABEL = { kopi: "Kopi", nonkopi: "Non-Kopi", roti: "Roti & Kue" };
 
-let menus = getMenus();
+let menus = []; // DIUBAH: diisi dari Firestore di baris paling bawah
 let category = "semua";
 let editingId = null; // null = sedang tambah menu baru, selain itu = id menu yang diubah
 let deletingId = null;
@@ -71,7 +71,8 @@ function openForm(menu) {
 
 $("add-btn").addEventListener("click", () => openForm(null));
 
-$("menu-form").addEventListener("submit", (e) => {
+// DIUBAH: async, simpan ke Firestore dulu baru perbarui tampilan
+$("menu-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = $("menu-name").value.trim();
   const priceText = $("menu-price").value.replace(/\./g, "").trim(); // "12.000" -> "12000"
@@ -81,9 +82,19 @@ $("menu-form").addEventListener("submit", (e) => {
   if (errors.name || errors.price) return;
 
   const data = { name, price: Number(priceText), category: document.querySelector('input[name="category"]:checked').value };
-  if (editingId) Object.assign(menuById(editingId), data);
-  else menus.push({ menuId: `m${Date.now()}`, ...data });
-  saveMenus(menus);
+  try {
+    if (editingId) {
+      await updateMenu(editingId, data);
+      Object.assign(menuById(editingId), data);
+    } else {
+      const menuId = await addMenu(data);
+      menus.push({ menuId, ...data });
+    }
+  } catch (err) {
+    console.error(err);
+    showError("name", "Gagal menyimpan. Pastikan kamu login, lalu coba lagi.");
+    return;
+  }
   $("form-dialog").close();
   render();
 });
@@ -102,9 +113,15 @@ $("menu-grid").addEventListener("click", (e) => {
   }
 });
 
-$("delete-confirm").addEventListener("click", () => {
-  menus = menus.filter((m) => m.menuId !== deletingId);
-  saveMenus(menus);
+// DIUBAH: async, hapus di Firestore dulu baru dari tampilan
+$("delete-confirm").addEventListener("click", async () => {
+  try {
+    await deleteMenu(deletingId);
+    menus = menus.filter((m) => m.menuId !== deletingId);
+  } catch (err) {
+    console.error(err);
+    $("menu-count").textContent = "Gagal menghapus menu. Coba lagi.";
+  }
   $("delete-dialog").close();
   render();
 });
@@ -122,4 +139,12 @@ $("chips").addEventListener("click", (e) => {
 });
 
 $("logout-btn").addEventListener("click", logout);
+
+// DIUBAH: ambil menu dari Firestore, baru tampilkan
+try {
+  menus = await getMenus();
+} catch (err) {
+  console.error(err);
+  $("menu-count").textContent = "Gagal memuat menu.";
+}
 render();
