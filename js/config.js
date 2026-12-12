@@ -5,12 +5,12 @@ export const SHOP = {
   descriptor: "Kedai kopi & roti",
   tagline: "Kopi hangat, roti baru keluar oven.",
   intro: "Mampir untuk kopi susu, roti panggang, dan pastry yang dibuat setiap pagi. Lihat menu terbaru sebelum datang.",
-  address: "Jl. Contoh Raya No. 12, Kelurahan Sukamaju, Kota Anda",
+  address: "Jl. Raya Medokan Sawah, Medokan Ayu, Rungkut, Surabaya 60294",
   openDays: "Setiap hari",
   openHours: "07.00 – 21.00",
   // Nomor WhatsApp format internasional tanpa tanda + (62...)
-  whatsappNumber: "6281234567890",
-  whatsappDisplay: "0812-3456-7890",
+  whatsappNumber: "62821432654650",
+  whatsappDisplay: "0821-4326-54650",
   whatsappMessage: "Halo Roengpi, saya mau tanya menu hari ini.",
   mapsUrl: "https://maps.app.goo.gl/cWGAdGTTunDr3oUF6",
 };
