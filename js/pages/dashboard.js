@@ -10,9 +10,9 @@ const PERIODS = {
   bulan: { label: "30 hari terakhir", days: 30 },
   tahun: { label: "12 bulan terakhir" },
 };
-// shortcut: jam buka tetap 10-22, sesuaikan kalau jam buka asli sudah dikonfirmasi owner
-const OPEN_HOUR = 10;
-const CLOSE_HOUR = 22;
+// shortcut: jam buka tetap 7-21, sesuaikan kalau jam buka asli sudah dikonfirmasi owner
+const OPEN_HOUR = 7;
+const CLOSE_HOUR = 21;
 const METHOD_LABEL = { qris: "QRIS", tunai: "Tunai" };
 
 let allTx = [];
